@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Tableau de bord</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif']},colors:{bleu:{DEFAULT:'#1A56E8',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',leger:'#64748B',fin:'#F1F5F9'}},borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}}</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.card{background:#fff;border-radius:1.25rem;box-shadow:0 2px 20px rgba(26,86,232,.08);border:1px solid rgba(26,86,232,.06)}
+.nav-item{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:.875rem;font-size:.875rem;font-weight:600;color:#64748B;transition:all .2s;text-decoration:none}
+.nav-item:hover{background:#EFF4FF;color:#1A56E8}
+.nav-item.actif{background:linear-gradient(135deg,#1A56E8,#7C3AED);color:#fff}
+.input-field{width:100%;padding:.75rem 1rem;border-radius:.75rem;border:2px solid #E2E8F0;background:#F8FAFC;font-size:.875rem;color:#0F172A;transition:all .2s;outline:none}
+.input-field:focus{border-color:#1A56E8;background:#fff;box-shadow:0 0 0 3px rgba(26,86,232,.1)}
+.section{display:none}
+.section.active{display:block}
+/* Badges statuts Proposition */
+.badge-attente{background:#FFF3CD;color:#856404;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+.badge-cours{background:#DBEAFE;color:#1D4ED8;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+.badge-acceptee{background:#D1FAE5;color:#065F46;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+.badge-refusee{background:#FEE2E2;color:#991B1B;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+.badge-expiree{background:#F3F4F6;color:#6B7280;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+.badge-contre{background:#F5F3FF;color:#6D28D9;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700}
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<div class="flex min-h-screen">
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-slate-100 fixed h-full z-40">
+    <div class="p-6 border-b border-slate-100">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="font-display font-bold text-xl">AVO<span style="color:#7C3AED">DAH</span></span>
+      </a>
+    </div>
+
+    <!-- Utilisateur connecté -->
+    <div class="p-5 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <!-- Utilisateur.initiales() -->
+        <div class="w-10 h-10 rounded-full gradient-brand flex items-center justify-center text-white font-bold text-sm flex-shrink-0">CM</div>
+        <div class="min-w-0">
+          <!-- Utilisateur.nom_complet() -->
+          <div class="font-bold text-sm text-ardoise truncate">Christelle Mensah</div>
+          <!-- Utilisateur.role -->
+          <div class="text-xs text-ardoise-leger">Client · Cocody</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+      <a href="#" onclick="showSection('accueil',this)" class="nav-item actif" id="nav-accueil">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Tableau de bord
+      </a>
+      <!-- ✅ Lien vers /dashboard/demandes/ — liste des Demande du client -->
+      <a href="#" onclick="showSection('demandes',this)" class="nav-item" id="nav-demandes">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Mes demandes
+        <!-- Badge : nb demandes en cours -->
+        <span class="ml-auto w-5 h-5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">3</span>
+      </a>
+      <!-- ✅ Propositions en attente de réponse -->
+      <a href="#" onclick="showSection('propositions',this)" class="nav-item" id="nav-propositions">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        Propositions
+        <span class="ml-auto w-5 h-5 rounded-full bg-violet text-white text-xs font-bold flex items-center justify-center">2</span>
+      </a>
+      <a href="recherche.html" class="nav-item">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Rechercher
+      </a>
+      <!-- ✅ Favoris — model Favori -->
+      <a href="#" onclick="showSection('favoris',this)" class="nav-item" id="nav-favoris">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        Favoris
+      </a>
+      <a href="#" onclick="showSection('profil',this)" class="nav-item" id="nav-profil">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mon profil
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100">
+      <!-- ✅ GET vers /deconnexion/ -->
+      <a href="/deconnexion/" class="nav-item text-red-400 hover:bg-red-50 hover:text-red-500">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Se déconnecter
+      </a>
+    </div>
+  </aside>
+
+  <!-- ══════════════ CONTENU PRINCIPAL ══════════════ -->
+  <main class="flex-1 lg:ml-64 p-6">
+
+    <!-- Top bar -->
+    <div class="flex items-center justify-between mb-7 flex-wrap gap-4">
+      <div>
+        <h1 class="font-display font-extrabold text-2xl text-ardoise" id="page-title">Tableau de bord</h1>
+        <p class="text-ardoise-leger text-sm" id="page-subtitle">Bonjour Christelle 👋</p>
+      </div>
+      <a href="recherche.html" class="flex items-center gap-2 px-5 py-2.5 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Chercher un prestataire
+      </a>
+    </div>
+
+    <!-- ══════════ SECTION ACCUEIL ══════════ -->
+    <div id="section-accueil" class="section active">
+
+      <!-- KPIs basés sur le models -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+        <div class="card p-5">
+          <div class="w-10 h-10 rounded-xl bg-bleu-pale flex items-center justify-center text-lg mb-3">📋</div>
+          <!-- Demande.objects.filter(client=user).count() -->
+          <div class="font-display font-extrabold text-2xl text-ardoise">5</div>
+          <div class="text-xs text-ardoise-leger mt-1">Demandes envoyées</div>
+        </div>
+        <div class="card p-5">
+          <div class="w-10 h-10 rounded-xl bg-violet-pale flex items-center justify-center text-lg mb-3">⏳</div>
+          <!-- Proposition.objects.filter(demande__client=user, statut='en_attente').count() -->
+          <div class="font-display font-extrabold text-2xl text-ardoise">2</div>
+          <div class="text-xs text-ardoise-leger mt-1">En attente (24h)</div>
+        </div>
+        <div class="card p-5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-lg mb-3">✅</div>
+          <!-- Demande.objects.filter(client=user, statut='acceptee').count() -->
+          <div class="font-display font-extrabold text-2xl text-ardoise">1</div>
+          <div class="text-xs text-ardoise-leger mt-1">Accords conclus</div>
+        </div>
+        <div class="card p-5">
+          <div class="w-10 h-10 rounded-xl bg-yellow-50 flex items-center justify-center text-lg mb-3">❤️</div>
+          <!-- Favori.objects.filter(client=user).count() -->
+          <div class="font-display font-extrabold text-2xl text-ardoise">4</div>
+          <div class="text-xs text-ardoise-leger mt-1">Favoris</div>
+        </div>
+      </div>
+
+      <!-- Résumé demandes récentes -->
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 card p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-display font-bold text-ardoise">Demandes récentes</h3>
+            <button onclick="showSection('demandes',null)" class="text-xs text-bleu font-semibold hover:underline">Tout voir →</button>
+          </div>
+          <div class="space-y-3">
+            <!-- Demande.statut = 'en_cours' -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-bleu-pale/40 transition-all cursor-pointer" onclick="showSection('demandes',null)">
+              <div class="w-10 h-10 rounded-full gradient-brand flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AK</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm text-ardoise">Aya Kouassi — Garde Nounou</div>
+                <!-- Dernière Proposition.prix_propose -->
+                <div class="text-xs text-ardoise-leger">Proposition : 30 000 FCFA/mois · Tour 2</div>
+              </div>
+              <span class="badge-cours flex-shrink-0">En cours</span>
+            </div>
+            <!-- Demande.statut = 'en_attente' — Proposition expire dans 18h -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-bleu-pale/40 transition-all cursor-pointer" onclick="showSection('demandes',null)">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">MB</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm text-ardoise">Marie-Belle Traoré — Nettoyage</div>
+                <div class="text-xs text-ardoise-leger">Proposition : 5 000 FCFA · Expire dans 18h</div>
+              </div>
+              <span class="badge-attente flex-shrink-0">⏳ En attente</span>
+            </div>
+            <!-- Demande.statut = 'acceptee' — coordonnees_visibles() = True -->
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-emerald-50 cursor-pointer" onclick="showSection('demandes',null)">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#059669,#0D9488)">FD</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm text-ardoise">Fatou Diabaté — Baby-Sitter</div>
+                <div class="text-xs text-emerald-700 font-semibold">✓ Accord trouvé — Coordonnées partagées</div>
+              </div>
+              <span class="badge-acceptee flex-shrink-0">Accord ✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions prestataires disponibles -->
+        <div class="card p-5">
+          <h3 class="font-display font-bold text-ardoise mb-4">Profils suggérés</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 cursor-pointer group">
+              <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white font-bold text-sm" style="background:linear-gradient(135deg,#DC2626,#EA580C)">NK</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm group-hover:text-bleu transition-colors truncate">Nadège Kouamé</div>
+                <div class="text-xs text-ardoise-leger">Nounou · Yopougon</div>
+                <div class="text-yellow-400 text-xs">★★★★<span class="text-slate-300">★</span> 4.6</div>
+              </div>
+              <a href="profil.html" class="text-xs text-bleu font-bold hover:underline flex-shrink-0">Voir</a>
+            </div>
+            <div class="flex items-center gap-3 cursor-pointer group">
+              <div class="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white font-bold text-sm" style="background:linear-gradient(135deg,#0EA5E9,#6366F1)">JS</div>
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm group-hover:text-bleu transition-colors truncate">Joëlle Sangaré</div>
+                <div class="text-xs text-ardoise-leger">Ménage · Adjamé</div>
+                <div class="text-yellow-400 text-xs">★★★★★ 5.0</div>
+              </div>
+              <a href="profil.html" class="text-xs text-bleu font-bold hover:underline flex-shrink-0">Voir</a>
+            </div>
+          </div>
+          <a href="recherche.html" class="mt-5 w-full flex justify-center py-2.5 rounded-full border-2 border-bleu text-bleu font-bold text-xs hover:bg-bleu hover:text-white transition-all">Voir tous les profils</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION DEMANDES ══════════ -->
+    <!-- Demande.objects.filter(client=user) -->
+    <div id="section-demandes" class="section">
+      <div class="space-y-5">
+
+        <!-- Demande #1 — statut=en_cours, Tour 2 de négociation -->
+        <div class="card p-6 border-bleu/20" style="border-color:rgba(26,86,232,.15)">
+          <div class="flex items-start gap-4 flex-wrap">
+            <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-bold flex-shrink-0">AK</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between flex-wrap gap-2 mb-2">
+                <div>
+                  <div class="font-bold text-ardoise">Aya Kouassi — Garde Nounou</div>
+                  <!-- Demande.date -->
+                  <div class="text-xs text-ardoise-leger">Demande créée le 15 janvier 2025</div>
+                </div>
+                <!-- Demande.statut = en_cours -->
+                <span class="badge-cours">En cours de négociation</span>
+              </div>
+
+              <!-- Historique des propositions — chaîne via proposition_parente -->
+              <div class="my-4 space-y-2">
+                <p class="text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Historique des propositions</p>
+
+                <!-- Proposition tour 1 (auteur=client) -->
+                <div class="flex gap-2 items-start">
+                  <span class="text-xs font-bold text-bleu w-14 flex-shrink-0">Tour 1</span>
+                  <div class="flex-1 p-3 rounded-xl bg-bleu-pale/60 text-xs">
+                    <!-- Proposition.est_du_client() = True -->
+                    <span class="font-semibold text-bleu">Vous :</span>
+                    <!-- Proposition.prix_propose, nb_enfants, nb_mois, horaires -->
+                    30 000 FCFA/mois · 2 enfants · 3 mois · Lun–Sam 7h–18h
+                    <span class="ml-2 badge-refusee">Contre-offre reçue</span>
+                  </div>
+                </div>
+
+                <!-- Proposition tour 2 (auteur=prestataire) — contre_offre -->
+                <div class="flex gap-2 items-start">
+                  <span class="text-xs font-bold text-violet w-14 flex-shrink-0">Tour 2</span>
+                  <div class="flex-1 p-3 rounded-xl bg-violet-pale text-xs">
+                    <!-- Proposition.est_du_client() = False -->
+                    <span class="font-semibold text-violet">Aya :</span>
+                    35 000 FCFA/mois · 2 enfants · 3 mois · Lun–Sam 7h–18h
+                    <span class="ml-2 badge-attente">⏳ Expire dans 6h</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ✅ FORMULAIRE CONTRE-PROPOSITION — Proposition (tour 3) -->
+              <!-- En Django : action="{% url 'repondre_proposition' proposition.pk %}" method="POST" -->
+              <!-- Logique : prix peut changer, nb_enfants et nb_pieces NE PEUVENT PAS changer (clean()) -->
+              <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+                <p class="text-xs font-bold text-ardoise uppercase tracking-wider mb-3">Votre réponse — Tour 3</p>
+                <form action="/proposition/2/repondre/" method="POST">
+                  <!-- {% csrf_token %} -->
+                  <div class="grid sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <label class="block text-xs font-bold text-ardoise-leger mb-1.5">
+                        Votre prix (FCFA/mois)
+                        <span class="text-bleu font-normal">— seul champ modifiable</span>
+                      </label>
+                      <!-- ✅ Proposition.prix — seul le prix est négociable -->
+                      <input type="number" name="prix" class="input-field" placeholder="Ex : 32 000" value="32000" min="1">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-ardoise-leger mb-1.5">Horaires</label>
+                      <!-- Proposition.horaires -->
+                      <input type="text" name="horaires" class="input-field" value="Lun–Sam 7h–18h">
+                    </div>
+                  </div>
+                  <!-- ✅ Champs figés — nb_enfants ne peut pas changer (clean()) -->
+                  <div class="p-3 rounded-xl bg-amber-50 border border-amber-100 mb-3 text-xs text-amber-800">
+                    🔒 <strong>Nombre d'enfants (2)</strong> et <strong>durée (3 mois)</strong> sont fixés dès la première proposition.
+                  </div>
+                  <div class="flex gap-2 flex-wrap">
+                    <!-- Accepter la contre-offre du prestataire -->
+                    <button type="submit" name="action" value="accepter"
+                      class="px-5 py-2.5 rounded-full gradient-brand text-white font-bold text-xs hover:-translate-y-0.5 transition-all">
+                      ✓ Accepter l'offre de Aya (35 000 FCFA)
+                    </button>
+                    <!-- Envoyer une nouvelle contre-proposition -->
+                    <button type="submit" name="action" value="contre_offre"
+                      class="px-5 py-2.5 rounded-full border-2 border-bleu text-bleu font-bold text-xs hover:bg-bleu hover:text-white transition-all">
+                      Envoyer ma contre-offre
+                    </button>
+                    <!-- Refuser définitivement -->
+                    <button type="submit" name="action" value="refuser"
+                      class="px-4 py-2.5 rounded-full bg-red-50 text-red-600 font-bold text-xs hover:bg-red-100 transition-all">
+                      Refuser
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demande #2 — statut=acceptee — Coordonnées visibles -->
+        <!-- coordonnees_visibles() = True car statut='acceptee' -->
+        <div class="card p-6 border-emerald-200" style="border-color:#BBF7D0">
+          <div class="flex items-start gap-4 flex-wrap">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0" style="background:linear-gradient(135deg,#059669,#0D9488)">FD</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+                <div>
+                  <div class="font-bold text-ardoise">Fatou Diabaté — Baby-Sitter</div>
+                  <div class="text-xs text-ardoise-leger">Accord conclu le 12 janvier 2025</div>
+                </div>
+                <span class="badge-acceptee">✓ Accord conclu</span>
+              </div>
+
+              <!-- Résumé de la proposition acceptée -->
+              <div class="grid sm:grid-cols-3 gap-3 mb-4">
+                <div class="p-3 rounded-xl bg-emerald-50">
+                  <div class="text-xs text-ardoise-leger">Prix convenu</div>
+                  <div class="font-bold text-sm text-emerald-700">8 000 FCFA/jour</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50">
+                  <div class="text-xs text-ardoise-leger">Enfants</div>
+                  <div class="font-bold text-sm text-emerald-700">2 enfants</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50">
+                  <div class="text-xs text-ardoise-leger">Jours</div>
+                  <div class="font-bold text-sm text-emerald-700">Lun, Jeu, Sam</div>
+                </div>
+              </div>
+
+              <!-- ✅ coordonnees_visibles() = True — données révélées après accord -->
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 mb-4">
+                <p class="text-xs font-bold text-emerald-800 mb-2">📞 Coordonnées de Fatou (visibles après accord)</p>
+                <p class="text-sm text-emerald-700 font-semibold">07 XX XX XX XX</p>
+                <p class="text-xs text-emerald-600 mt-1">Quartier : Marcory Résidentiel</p>
+              </div>
+
+              <!-- ✅ Laisser un avis — Avis lié à la Demande acceptée -->
+              <!-- En Django : action="{% url 'laisser_avis' demande.pk %}" -->
+              <form action="/avis/laisser/3/" method="POST" class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <!-- {% csrf_token %} -->
+                <p class="text-xs font-bold text-ardoise uppercase tracking-wider mb-3">⭐ Laisser un avis</p>
+                <div class="flex gap-3 items-end flex-wrap">
+                  <div>
+                    <label class="block text-xs font-bold text-ardoise-leger mb-1.5">Note</label>
+                    <!-- Avis.note — choices 1 à 5 -->
+                    <select name="note" class="input-field w-28">
+                      <option value="5">★★★★★ 5</option>
+                      <option value="4">★★★★☆ 4</option>
+                      <option value="3">★★★☆☆ 3</option>
+                      <option value="2">★★☆☆☆ 2</option>
+                      <option value="1">★☆☆☆☆ 1</option>
+                    </select>
+                  </div>
+                  <div class="flex-1">
+                    <label class="block text-xs font-bold text-ardoise-leger mb-1.5">
+                      Commentaire
+                      <!-- Avis.commentaire = TextField blank=True -->
+                      <span class="font-normal">(optionnel)</span>
+                    </label>
+                    <input type="text" name="commentaire" class="input-field" placeholder="Votre avis sur cette prestataire...">
+                  </div>
+                  <button type="submit" class="px-5 py-2.5 rounded-full bg-yellow-400 text-white font-bold text-xs hover:bg-yellow-500 transition-all flex-shrink-0">
+                    Publier l'avis
+                  </button>
+                </div>
+                <!-- ⚠️ Note : l'avis sera modéré par l'admin avant publication (approuve=False par défaut) -->
+                <p class="text-xs text-ardoise-leger mt-2">L'avis sera visible après validation par notre équipe.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demande #3 — statut=expiree (24h dépassées) -->
+        <div class="card p-6 opacity-70">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold flex-shrink-0">NK</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between flex-wrap gap-2">
+                <div>
+                  <div class="font-bold text-ardoise">Nadège Kouamé — Garde Nounou</div>
+                  <div class="text-xs text-ardoise-leger">Aucune réponse dans les 24h imparties</div>
+                </div>
+                <!-- Proposition.statut = expiree -->
+                <span class="badge-expiree">Expirée</span>
+              </div>
+              <div class="mt-3 flex gap-2">
+                <a href="profil.html" class="px-4 py-2 rounded-full border-2 border-bleu text-bleu font-bold text-xs hover:bg-bleu hover:text-white transition-all">
+                  Renvoyer une proposition
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION PROPOSITIONS (vue prestataire) ══════════ -->
+    <!-- ✅ Section visible si role='prestataire' -->
+    <!-- Proposition.objects.filter(demande__prestataire=user, statut='en_attente') -->
+    <div id="section-propositions" class="section">
+      <div class="mb-5">
+        <p class="text-sm text-ardoise-leger">Propositions reçues de clients — vous avez <strong>24h pour répondre</strong></p>
+      </div>
+      <div class="space-y-5">
+
+        <!-- Proposition reçue — en_attente, 18h restantes -->
+        <div class="card p-6 border-amber-200" style="border-color:#FDE68A">
+          <div class="flex items-start gap-4 flex-wrap">
+            <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-bold flex-shrink-0">CM</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between flex-wrap gap-2 mb-3">
+                <div>
+                  <!-- Demande.client.nom_complet() — masqué si coordonnees_visibles()=False -->
+                  <div class="font-bold text-ardoise">Client C.M. — Garde Nounou</div>
+                  <div class="text-xs text-ardoise-leger">Reçue le 15 janvier 2025</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <!-- Proposition.est_expiree() = False, date_expiration -->
+                  <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full">⏱ Expire dans 18h</span>
+                  <span class="badge-attente">En attente</span>
+                </div>
+              </div>
+
+              <!-- Détails de la Proposition -->
+              <div class="grid sm:grid-cols-3 gap-3 mb-4">
+                <div class="p-3 rounded-xl bg-slate-50">
+                  <!-- Proposition.prix_propose -->
+                  <div class="text-xs text-ardoise-leger">Prix proposé</div>
+                  <div class="font-bold text-sm text-ardoise">30 000 FCFA/mois</div>
+                  <div class="text-xs text-ardoise-leger">(votre offre : 25–50k)</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50">
+                  <!-- Proposition.nb_enfants -->
+                  <div class="text-xs text-ardoise-leger">Enfants</div>
+                  <div class="font-bold text-sm text-ardoise">2 enfants</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50">
+                  <!-- Proposition.nb_mois -->
+                  <div class="text-xs text-ardoise-leger">Durée</div>
+                  <div class="font-bold text-sm text-ardoise">3 mois</div>
+                </div>
+              </div>
+              <!-- Proposition.horaires -->
+              <div class="text-xs text-ardoise-leger mb-4">🕐 Horaires souhaités : Lun–Sam 7h–18h</div>
+
+              <!-- ✅ RÉPONSE PAR FORMULAIRE — pas de texte libre -->
+              <!-- En Django : action="{% url 'repondre_proposition' prop.pk %}" method="POST" -->
+              <form action="/proposition/1/repondre/" method="POST">
+                <!-- {% csrf_token %} -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-3">
+                  <p class="text-xs font-bold text-ardoise uppercase tracking-wider mb-3">Votre réponse</p>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-ardoise-leger mb-1.5">
+                        Votre prix (FCFA/mois)
+                      </label>
+                      <!-- Contre-proposition : Proposition.prix_propose -->
+                      <input type="number" name="prix" class="input-field" placeholder="Ex : 35 000" min="1">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-ardoise-leger mb-1.5">Horaires</label>
+                      <input type="text" name="horaires" class="input-field" value="Lun–Sam 7h–18h">
+                    </div>
+                  </div>
+                  <!-- 🔒 nb_enfants figé — clean() le vérifie -->
+                  <div class="mt-3 p-2.5 rounded-lg bg-amber-50 border border-amber-100 text-xs text-amber-800">
+                    🔒 Le nombre d'enfants (2) et la durée (3 mois) sont fixés par le client et ne peuvent pas être modifiés.
+                  </div>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                  <button type="submit" name="action" value="accepter"
+                    class="px-5 py-2.5 rounded-full gradient-brand text-white font-bold text-xs hover:-translate-y-0.5 transition-all">
+                    ✓ Accepter (30 000 FCFA)
+                  </button>
+                  <button type="submit" name="action" value="contre_offre"
+                    class="px-5 py-2.5 rounded-full border-2 border-violet text-violet font-bold text-xs hover:bg-violet hover:text-white transition-all">
+                    Faire une contre-offre
+                  </button>
+                  <button type="submit" name="action" value="refuser"
+                    class="px-4 py-2.5 rounded-full bg-red-50 text-red-600 font-bold text-xs hover:bg-red-100 transition-all">
+                    Refuser
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION FAVORIS ══════════ -->
+    <!-- Favori.objects.filter(client=user) -->
+    <div id="section-favoris" class="section">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-bold flex-shrink-0">AK</div>
+            <div class="flex-1">
+              <div class="font-bold text-ardoise">Aya Kouassi</div>
+              <div class="text-xs text-ardoise-leger">Garde Nounou · Cocody</div>
+              <div class="text-yellow-400 text-xs">★★★★★ 5.0</div>
+            </div>
+            <!-- ✅ Suppression favori — POST vers /favoris/toggle/<pk>/ -->
+            <form action="/favoris/toggle/1/" method="POST">
+              <!-- {% csrf_token %} -->
+              <button type="submit" class="text-red-400 hover:text-red-600 transition-colors text-lg" title="Retirer des favoris">❤️</button>
+            </form>
+          </div>
+          <div class="px-5 pb-4 flex gap-2">
+            <a href="profil.html" class="flex-1 text-center py-2 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+          </div>
+        </div>
+
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0" style="background:linear-gradient(135deg,#059669,#0D9488)">FD</div>
+            <div class="flex-1">
+              <div class="font-bold text-ardoise">Fatou Diabaté</div>
+              <div class="text-xs text-ardoise-leger">Baby-Sitter · Marcory</div>
+              <div class="text-yellow-400 text-xs">★★★★★ 4.9</div>
+            </div>
+            <form action="/favoris/toggle/2/" method="POST">
+              <!-- {% csrf_token %} -->
+              <button type="submit" class="text-red-400 hover:text-red-600 transition-colors text-lg">❤️</button>
+            </form>
+          </div>
+          <div class="px-5 pb-4 flex gap-2">
+            <a href="profil.html" class="flex-1 text-center py-2 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION PROFIL ══════════ -->
+    <div id="section-profil" class="section">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-5">
+
+          <!-- Infos utilisateur -->
+          <!-- En Django : action="{% url 'modifier_profil' %}" method="POST" -->
+          <div class="card p-7">
+            <div class="flex items-start gap-5 mb-6">
+              <div class="w-20 h-20 rounded-2xl gradient-brand flex items-center justify-center text-white font-display font-extrabold text-2xl flex-shrink-0">CM</div>
+              <div class="flex-1">
+                <!-- Utilisateur.nom_complet() -->
+                <h2 class="font-display font-bold text-xl text-ardoise">Christelle Mensah</h2>
+                <!-- Utilisateur.role -->
+                <p class="text-ardoise-leger text-sm mb-2">Cliente · Cocody, Abidjan</p>
+                <!-- est_verifie → affiché seulement si True -->
+                <span class="px-3 py-1 rounded-full bg-bleu-pale text-bleu text-xs font-bold">Compte vérifié ✓</span>
+              </div>
+            </div>
+            <form action="/profil/modifier/" method="POST">
+              <!-- {% csrf_token %} -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Prénom</label>
+                  <!-- Utilisateur.first_name -->
+                  <input class="input-field" value="Christelle" name="first_name">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nom</label>
+                  <!-- Utilisateur.last_name -->
+                  <input class="input-field" value="Mensah" name="last_name">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Téléphone</label>
+                  <!-- Utilisateur.telephone — USERNAME_FIELD -->
+                  <input class="input-field bg-slate-100" value="07 XX XX XX XX" disabled title="Le téléphone est votre identifiant de connexion">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Ville</label>
+                  <!-- Utilisateur.ville -->
+                  <input class="input-field" value="Cocody" name="ville">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Quartier</label>
+                  <!-- Utilisateur.quartier -->
+                  <input class="input-field" value="Cocody Angré" name="quartier">
+                </div>
+              </div>
+              <button type="submit" class="mt-5 px-6 py-3 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">
+                Enregistrer les modifications
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <div class="space-y-4">
+          <div class="card p-5 text-center">
+            <div class="font-display font-extrabold text-3xl text-bleu mb-1">5</div>
+            <div class="text-xs text-ardoise-leger">Demandes envoyées</div>
+          </div>
+          <div class="card p-5 text-center">
+            <div class="font-display font-extrabold text-3xl text-emerald-600 mb-1">1</div>
+            <div class="text-xs text-ardoise-leger">Accords conclus</div>
+          </div>
+          <!-- Zone danger -->
+          <div class="card p-5">
+            <h4 class="font-bold text-sm text-ardoise mb-2">Zone de danger</h4>
+            <form action="/compte/supprimer/" method="POST">
+              <!-- {% csrf_token %} -->
+              <button type="submit" class="w-full py-2.5 rounded-xl border-2 border-red-200 text-red-500 font-bold text-xs hover:bg-red-50 transition-all"
+                onclick="return confirm('Supprimer votre compte ? Cette action est irréversible.')">
+                Supprimer mon compte
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// Titres par section
+const titres = {
+  accueil:      ['Tableau de bord',   'Bonjour Christelle 👋'],
+  demandes:     ['Mes demandes',       'Gérez vos demandes et négociations'],
+  propositions: ['Propositions reçues','Répondez aux propositions des clients (24h)'],
+  favoris:      ['Mes favoris',        'Profils mis de côté'],
+  profil:       ['Mon profil',         'Gérez vos informations'],
+};
+
+function showSection(name, navEl) {
+  // Cacher toutes les sections
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('actif'));
+
+  document.getElementById('section-' + name).classList.add('active');
+  const nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('actif');
+  if (navEl) navEl.classList.add('actif');
+
+  document.getElementById('page-title').textContent    = titres[name][0];
+  document.getElementById('page-subtitle').textContent = titres[name][1];
+  return false;
+}
+</script>
+</body>
+</html>

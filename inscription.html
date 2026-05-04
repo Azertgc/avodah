@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Inscription</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif']},colors:{bleu:{DEFAULT:'#1A56E8',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',leger:'#64748B',fin:'#F1F5F9'}},borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.input-field{width:100%;padding:.8rem 1rem;border-radius:.875rem;border:2px solid #E2E8F0;background:#F8FAFC;font-size:.875rem;color:#0F172A;transition:all .2s;outline:none;font-family:'Plus Jakarta Sans',sans-serif}
+.input-field:focus{border-color:#1A56E8;background:#fff;box-shadow:0 0 0 4px rgba(26,86,232,.1)}
+.etape-dot{width:2.5rem;height:2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;transition:all .3s}
+.etape-dot.actif{background:linear-gradient(135deg,#1A56E8,#7C3AED);color:#fff;box-shadow:0 4px 16px rgba(26,86,232,.35)}
+.etape-dot.fait{background:#D1FAE5;color:#065F46}
+.etape-dot.inactif{background:#F1F5F9;color:#94A3B8}
+.etape-bar{flex:1;height:2px;background:#E2E8F0;margin:0 4px;transition:background .3s}
+.etape-bar.fait{background:linear-gradient(90deg,#1A56E8,#7C3AED)}
+.step{display:none}
+.step.active{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="min-h-screen" style="background:#F4F6FF">
+
+<!-- Navbar minimal -->
+<nav class="bg-white border-b border-slate-100 px-6 py-4">
+  <div class="max-w-2xl mx-auto flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="font-display font-bold text-xl">AVO<span style="color:#7C3AED">DAH</span></span>
+    </a>
+    <p class="text-sm text-ardoise-leger">
+      Déjà inscrit ? <a href="connexion.html" class="text-bleu font-semibold hover:underline">Se connecter</a>
+    </p>
+  </div>
+</nav>
+
+<div class="max-w-2xl mx-auto px-6 py-10">
+  <div class="text-center mb-8">
+    <h1 class="font-display font-extrabold text-3xl text-ardoise mb-2">Créer votre compte</h1>
+    <p class="text-ardoise-leger text-sm">Inscription gratuite · Profil validé par notre équipe</p>
+  </div>
+
+  <!-- Barre de progression wizard -->
+  <div class="flex items-center mb-8 px-4">
+    <div class="flex flex-col items-center">
+      <div class="etape-dot actif" id="dot-1">1</div>
+      <span class="text-xs text-ardoise-leger mt-1 font-medium">Rôle</span>
+    </div>
+    <div class="etape-bar fait" id="bar-1"></div>
+    <div class="flex flex-col items-center">
+      <div class="etape-dot inactif" id="dot-2">2</div>
+      <span class="text-xs text-ardoise-leger mt-1 font-medium">Infos</span>
+    </div>
+    <div class="etape-bar" id="bar-2"></div>
+    <div class="flex flex-col items-center">
+      <div class="etape-dot inactif" id="dot-3">3</div>
+      <!-- ✅ Étape 3 différente selon le rôle -->
+      <span class="text-xs text-ardoise-leger mt-1 font-medium" id="label-3">Services</span>
+    </div>
+    <div class="etape-bar" id="bar-3"></div>
+    <div class="flex flex-col items-center">
+      <div class="etape-dot inactif" id="dot-4">4</div>
+      <span class="text-xs text-ardoise-leger mt-1 font-medium">Sécurité</span>
+    </div>
+  </div>
+
+  <!-- ✅ Vrai formulaire POST Django -->
+  <!-- En Django : action="{% url 'inscription' %}" method="POST" enctype="multipart/form-data" -->
+  <form id="form-inscription" action="/inscription/" method="POST" enctype="multipart/form-data">
+    <!-- {% csrf_token %} -->
+
+    <!-- Champs cachés remplis par le wizard JS -->
+    <input type="hidden" name="role"        id="role-cache">
+    <input type="hidden" name="first_name"  id="prenom-cache">
+    <input type="hidden" name="last_name"   id="nom-cache">
+    <input type="hidden" name="telephone"   id="tel-cache">
+    <input type="hidden" name="ville"       id="ville-cache">
+    <input type="hidden" name="quartier"    id="quartier-cache">
+    <input type="hidden" name="password"    id="pwd-cache">
+
+  <div class="bg-white rounded-xl3 shadow-lg border border-bleu/5 overflow-hidden">
+
+    <!-- ══════════════ ÉTAPE 1 : Rôle ══════════════ -->
+    <div class="step active" id="step-1">
+      <div class="p-8">
+        <h2 class="font-display font-bold text-xl text-ardoise mb-2">Quel est votre rôle ?</h2>
+        <p class="text-ardoise-leger text-sm mb-6">Choisissez comment vous souhaitez utiliser AVODAH</p>
+
+        <!-- ✅ Rôles : ROLES = [('client','Client'),('prestataire','Prestataire')] -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div onclick="selectRole('client', this)" id="role-client"
+            class="p-6 rounded-xl2 border-2 border-bleu bg-bleu-pale cursor-pointer transition-all">
+            <div class="text-4xl mb-4">👨‍👩‍👧</div>
+            <h3 class="font-display font-bold text-lg text-bleu mb-2">Je suis un client</h3>
+            <p class="text-sm text-ardoise-leger">Je cherche une nounou, aide ménagère ou prestataire pour ma famille.</p>
+            <ul class="mt-3 space-y-1">
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-bleu font-bold">✓</span> Consulter les offres</li>
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-bleu font-bold">✓</span> Envoyer des propositions</li>
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-bleu font-bold">✓</span> Négocier les conditions</li>
+            </ul>
+          </div>
+          <div onclick="selectRole('prestataire', this)" id="role-presta"
+            class="p-6 rounded-xl2 border-2 border-slate-200 bg-white cursor-pointer transition-all hover:border-violet hover:bg-violet-pale">
+            <div class="text-4xl mb-4">🧹</div>
+            <h3 class="font-display font-bold text-lg text-ardoise mb-2">Je suis prestataire</h3>
+            <p class="text-sm text-ardoise-leger">Je propose mes services avec mes tarifs et conditions.</p>
+            <ul class="mt-3 space-y-1">
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-violet font-bold">✓</span> Publier mes offres</li>
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-violet font-bold">✓</span> Recevoir des propositions</li>
+              <li class="text-xs text-ardoise-leger flex items-center gap-1"><span class="text-violet font-bold">✓</span> Définir ma fourchette de prix</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="px-8 pb-8">
+        <button type="button" onclick="goTo(2)" class="w-full py-4 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">
+          Continuer →
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════ ÉTAPE 2 : Infos personnelles ══════════════ -->
+    <!-- ✅ Champs : first_name, last_name, telephone, ville, quartier -->
+    <!-- Pas d'email obligatoire — USERNAME_FIELD = 'telephone' -->
+    <div class="step" id="step-2">
+      <div class="p-8">
+        <h2 class="font-display font-bold text-xl text-ardoise mb-2">Informations personnelles</h2>
+        <p class="text-ardoise-leger text-sm mb-6">
+          🔒 Ces données restent <strong>privées</strong> jusqu'à accord avec un prestataire
+        </p>
+        <div class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Prénom</label>
+              <!-- ✅ Utilisateur.first_name -->
+              <input type="text" id="inp-prenom" class="input-field" placeholder="Ex : Aya">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nom de famille</label>
+              <!-- ✅ Utilisateur.last_name -->
+              <input type="text" id="inp-nom" class="input-field" placeholder="Ex : Kouassi">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">
+              Numéro de téléphone
+              <span class="text-bleu normal-case font-normal ml-1">(identifiant de connexion)</span>
+            </label>
+            <!-- ✅ Utilisateur.telephone = USERNAME_FIELD -->
+            <div class="flex gap-2">
+              <select class="input-field w-28 flex-shrink-0">
+                <option>🇨🇮 +225</option>
+                <option>🇸🇳 +221</option>
+                <option>🇲🇱 +223</option>
+              </select>
+              <input type="tel" id="inp-tel" class="input-field" placeholder="07 XX XX XX XX">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Ville</label>
+              <!-- ✅ Utilisateur.ville -->
+              <select id="inp-ville" class="input-field">
+                <option value="">Choisir...</option>
+                <option>Abidjan</option>
+                <option>Bouaké</option>
+                <option>Yamoussoukro</option>
+                <option>Daloa</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Quartier</label>
+              <!-- ✅ Utilisateur.quartier -->
+              <input type="text" id="inp-quartier" class="input-field" placeholder="Ex : Cocody">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-8 pb-8 flex gap-3">
+        <button type="button" onclick="goTo(1)" class="flex-1 py-4 rounded-full border-2 border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">← Retour</button>
+        <button type="button" onclick="validerEtape2()" class="flex-1 py-4 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">Continuer →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════ ÉTAPE 3 : Spécifique au rôle ══════════════ -->
+
+    <!-- Étape 3 CLIENT : besoins -->
+    <div class="step" id="step-3-client">
+      <div class="p-8">
+        <h2 class="font-display font-bold text-xl text-ardoise mb-2">Vos besoins</h2>
+        <p class="text-ardoise-leger text-sm mb-6">Sélectionnez les services qui vous intéressent</p>
+        <!-- ✅ Service.NOM_CHOICES -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="nettoyage_maison" class="w-4 h-4">
+            <span class="text-sm font-medium">🏠 Nettoyage Maison</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="nettoyage_bureau" class="w-4 h-4">
+            <span class="text-sm font-medium">🏢 Nettoyage Bureau</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="grand_menage" class="w-4 h-4">
+            <span class="text-sm font-medium">🎉 Grand Ménage</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="lessive" class="w-4 h-4">
+            <span class="text-sm font-medium">👕 Lessive</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="vaisselle" class="w-4 h-4">
+            <span class="text-sm font-medium">🍽️ Vaisselle</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="garde_nounou" class="w-4 h-4">
+            <span class="text-sm font-medium">👶 Garde Nounou</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="garde_babysitter" class="w-4 h-4">
+            <span class="text-sm font-medium">🧒 Baby-Sitter</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-bleu transition-all">
+            <input type="checkbox" name="services[]" value="cuisine_evenement" class="w-4 h-4">
+            <span class="text-sm font-medium">🍳 Cuisine Événement</span>
+          </label>
+        </div>
+      </div>
+      <div class="px-8 pb-8 flex gap-3">
+        <button type="button" onclick="goTo(2)" class="flex-1 py-4 rounded-full border-2 border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">← Retour</button>
+        <button type="button" onclick="goTo(4)" class="flex-1 py-4 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">Continuer →</button>
+      </div>
+    </div>
+
+    <!-- Étape 3 PRESTATAIRE : profil professionnel -->
+    <!-- ✅ ProfilPrestataire : description, langues, annees_experience -->
+    <div class="step" id="step-3-presta">
+      <div class="p-8">
+        <h2 class="font-display font-bold text-xl text-ardoise mb-2">Votre profil professionnel</h2>
+        <p class="text-ardoise-leger text-sm mb-6">Ces informations seront visibles sur votre profil public</p>
+        <div class="space-y-4">
+          <!-- ✅ ProfilPrestataire.description -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Description / Bio</label>
+            <textarea name="description" class="input-field" rows="3"
+              placeholder="Ex : Nounou expérimentée avec 5 ans d'expérience dans la garde d'enfants..."></textarea>
+          </div>
+          <!-- ✅ ProfilPrestataire.langues -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Langues parlées</label>
+            <input type="text" name="langues" class="input-field" placeholder="Ex : Français, Dioula, Baoulé">
+          </div>
+          <!-- ✅ ProfilPrestataire.annees_experience -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Années d'expérience</label>
+            <select name="annees_experience" class="input-field">
+              <option value="0">Débutant (moins d'1 an)</option>
+              <option value="1">1 – 2 ans</option>
+              <option value="3">3 – 5 ans</option>
+              <option value="5">5 – 10 ans</option>
+              <option value="10">Plus de 10 ans</option>
+            </select>
+          </div>
+          <!-- ✅ Service.NOM_CHOICES — services proposés par le prestataire -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Services que vous proposez</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="nettoyage_maison" class="w-3.5 h-3.5">Nettoyage Maison
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="nettoyage_bureau" class="w-3.5 h-3.5">Nettoyage Bureau
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="lessive" class="w-3.5 h-3.5">Lessive</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="vaisselle" class="w-3.5 h-3.5">Vaisselle</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="garde_nounou" class="w-3.5 h-3.5">Garde Nounou</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="garde_babysitter" class="w-3.5 h-3.5">Baby-Sitter</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="grand_menage" class="w-3.5 h-3.5">Grand Ménage</label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-violet transition-all text-xs">
+                <input type="checkbox" name="services_offerts[]" value="cuisine_evenement" class="w-3.5 h-3.5">Cuisine Événement</label>
+            </div>
+          </div>
+          <!-- ✅ ProfilPrestataire.photo -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Photo de profil (optionnel)</label>
+            <input type="file" name="photo" accept="image/*" class="input-field">
+          </div>
+        </div>
+      </div>
+      <div class="px-8 pb-8 flex gap-3">
+        <button type="button" onclick="goTo(2)" class="flex-1 py-4 rounded-full border-2 border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">← Retour</button>
+        <button type="button" onclick="goTo(4)" class="flex-1 py-4 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">Continuer →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════ ÉTAPE 4 : Mot de passe ══════════════ -->
+    <div class="step" id="step-4">
+      <div class="p-8">
+        <h2 class="font-display font-bold text-xl text-ardoise mb-2">Sécurité du compte</h2>
+        <p class="text-ardoise-leger text-sm mb-6">Définissez un mot de passe (minimum 6 caractères)</p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Mot de passe</label>
+            <div class="relative">
+              <input type="password" id="pwd-reg" class="input-field pr-12"
+                placeholder="Minimum 6 caractères" oninput="checkPwd(this.value)">
+              <button type="button" onclick="togglePwdReg()" class="absolute right-4 top-1/2 -translate-y-1/2 text-ardoise-leger">👁️</button>
+            </div>
+            <!-- Indicateur force — UX pure, aucune logique serveur -->
+            <div class="flex gap-1.5 mt-2">
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200" id="bar-pwd-1"></div>
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200" id="bar-pwd-2"></div>
+              <div class="h-1.5 flex-1 rounded-full bg-slate-200" id="bar-pwd-3"></div>
+            </div>
+            <p class="text-xs text-ardoise-leger mt-1" id="pwd-label">Entrez un mot de passe</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Confirmer le mot de passe</label>
+            <input type="password" id="pwd-confirm" class="input-field" placeholder="Répétez votre mot de passe">
+          </div>
+
+          <!-- Récapitulatif -->
+          <div class="p-4 rounded-xl bg-bleu-pale border border-bleu/20">
+            <p class="text-xs font-bold text-bleu uppercase tracking-wider mb-3">Récapitulatif</p>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex justify-between"><span class="text-ardoise-leger">Rôle</span><span class="font-semibold" id="recap-role">—</span></div>
+              <div class="flex justify-between"><span class="text-ardoise-leger">Nom</span><span class="font-semibold" id="recap-nom">—</span></div>
+              <div class="flex justify-between"><span class="text-ardoise-leger">Téléphone</span><span class="font-semibold" id="recap-tel">—</span></div>
+              <div class="flex justify-between"><span class="text-ardoise-leger">Ville</span><span class="font-semibold" id="recap-ville">—</span></div>
+              <div class="flex justify-between"><span class="text-ardoise-leger">Compte</span><span class="font-semibold text-emerald-600">Gratuit ✓</span></div>
+            </div>
+          </div>
+
+          <!-- Consentements -->
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" id="cgv" class="w-4 h-4 mt-0.5 flex-shrink-0">
+            <span class="text-xs text-ardoise-leger leading-relaxed">
+              J'accepte les <a href="#" class="text-bleu font-semibold hover:underline">Conditions d'utilisation</a> d'AVODAH.
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="px-8 pb-8 flex gap-3">
+        <button type="button" onclick="goTo(3)" class="flex-1 py-4 rounded-full border-2 border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">← Retour</button>
+        <!-- ✅ Soumet le vrai formulaire Django -->
+        <button type="button" onclick="soumettre()" class="flex-1 py-4 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all" id="btn-soumettre">
+          Créer mon compte 🎉
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════ SUCCÈS ══════════════ -->
+    <div class="step" id="step-success">
+      <div class="p-12 text-center">
+        <div class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-6 text-4xl">🎉</div>
+        <h2 class="font-display font-extrabold text-2xl text-ardoise mb-2">Compte créé !</h2>
+        <p class="text-ardoise-leger text-sm mb-2">Votre profil est en cours de validation par notre équipe.</p>
+        <p class="text-xs text-ardoise-leger mb-8">Vous serez notifié dès que votre compte sera activé.</p>
+        <a href="dashboard.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-full gradient-brand text-white font-bold hover:-translate-y-0.5 transition-all">
+          Accéder à mon tableau de bord →
+        </a>
+      </div>
+    </div>
+
+  </div><!-- fin carte -->
+  </form>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  Variables d'état — wizard multi-étapes
+// ══════════════════════════════════════════
+let roleChoisi = 'client';
+let etapeActuelle = 1;
+
+// ── Sélection du rôle ──────────────────────
+function selectRole(role, el) {
+  roleChoisi = role;
+  const btnClient = document.getElementById('role-client');
+  const btnPresta = document.getElementById('role-presta');
+  btnClient.className = 'p-6 rounded-xl2 border-2 cursor-pointer transition-all ' +
+    (role === 'client' ? 'border-bleu bg-bleu-pale' : 'border-slate-200 bg-white hover:border-violet hover:bg-violet-pale');
+  btnPresta.className = 'p-6 rounded-xl2 border-2 cursor-pointer transition-all ' +
+    (role === 'prestataire' ? 'border-violet bg-violet-pale' : 'border-slate-200 bg-white hover:border-bleu hover:bg-bleu-pale');
+  document.getElementById('label-3').textContent = role === 'prestataire' ? 'Profil pro' : 'Services';
+}
+
+// ── Navigation entre étapes ────────────────
+function goTo(step) {
+  // Cacher toutes les étapes
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+
+  // Afficher la bonne étape selon le rôle à l'étape 3
+  if (step === 3) {
+    if (roleChoisi === 'prestataire') {
+      document.getElementById('step-3-presta').classList.add('active');
+    } else {
+      document.getElementById('step-3-client').classList.add('active');
+    }
+  } else {
+    const el = document.getElementById('step-' + step);
+    if (el) el.classList.add('active');
+  }
+
+  etapeActuelle = step;
+  updateDots(step);
+  if (step === 4) majRecap();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── Mise à jour des pastilles ──────────────
+function updateDots(current) {
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot-' + i);
+    if (i < current)       { dot.className = 'etape-dot fait'; dot.innerHTML = '✓'; }
+    else if (i === current){ dot.className = 'etape-dot actif'; dot.textContent = i; }
+    else                   { dot.className = 'etape-dot inactif'; dot.textContent = i; }
+  }
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('bar-' + i).className = 'etape-bar ' + (i < current ? 'fait' : '');
+  }
+}
+
+// ── Validation étape 2 ─────────────────────
+function validerEtape2() {
+  const prenom = document.getElementById('inp-prenom').value.trim();
+  const nom    = document.getElementById('inp-nom').value.trim();
+  const tel    = document.getElementById('inp-tel').value.trim();
+  const ville  = document.getElementById('inp-ville').value;
+
+  if (!prenom || !nom || !tel || !ville) {
+    alert('Veuillez remplir tous les champs obligatoires.');
+    return;
+  }
+  if (tel.length < 8) {
+    alert('Numéro de téléphone invalide.');
+    return;
+  }
+  goTo(3);
+}
+
+// ── Récapitulatif étape 4 ──────────────────
+function majRecap() {
+  const prenom = document.getElementById('inp-prenom').value;
+  const nom    = document.getElementById('inp-nom').value;
+  const tel    = document.getElementById('inp-tel').value;
+  const ville  = document.getElementById('inp-ville').value;
+
+  document.getElementById('recap-role').textContent  = roleChoisi === 'client' ? 'Client' : 'Prestataire';
+  document.getElementById('recap-nom').textContent   = prenom + ' ' + nom;
+  document.getElementById('recap-tel').textContent   = tel;
+  document.getElementById('recap-ville').textContent = ville;
+}
+
+// ── Force du mot de passe (UX uniquement) ──
+function checkPwd(val) {
+  let force = 0;
+  if (val.length >= 6) force++;
+  if (/[A-Z]/.test(val)) force++;
+  if (/[0-9]/.test(val)) force++;
+  const colors = ['bg-red-400','bg-yellow-400','bg-emerald-500'];
+  const labels = ['Faible','Moyen','Fort'];
+  for (let i = 1; i <= 3; i++) {
+    const b = document.getElementById('bar-pwd-' + i);
+    b.className = 'h-1.5 flex-1 rounded-full ' + (i <= force ? colors[force-1] : 'bg-slate-200');
+  }
+  const lbl = document.getElementById('pwd-label');
+  lbl.textContent = force > 0 ? labels[force-1] : 'Entrez un mot de passe';
+}
+
+// ── Afficher/cacher mot de passe (UX) ──────
+function togglePwdReg() {
+  const p = document.getElementById('pwd-reg');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+
+// ── Soumission finale ──────────────────────
+function soumettre() {
+  const pwd     = document.getElementById('pwd-reg').value;
+  const pwdConf = document.getElementById('pwd-confirm').value;
+  const cgv     = document.getElementById('cgv').checked;
+
+  if (pwd.length < 6) {
+    alert('Le mot de passe doit contenir au moins 6 caractères.');
+    return;
+  }
+  if (pwd !== pwdConf) {
+    alert('Les mots de passe ne correspondent pas.');
+    return;
+  }
+  if (!cgv) {
+    alert('Veuillez accepter les conditions d\'utilisation.');
+    return;
+  }
+
+  // ✅ Remplir les champs cachés avant soumission Django
+  document.getElementById('role-cache').value    = roleChoisi;
+  document.getElementById('prenom-cache').value  = document.getElementById('inp-prenom').value;
+  document.getElementById('nom-cache').value     = document.getElementById('inp-nom').value;
+  document.getElementById('tel-cache').value     = document.getElementById('inp-tel').value;
+  document.getElementById('ville-cache').value   = document.getElementById('inp-ville').value;
+  document.getElementById('quartier-cache').value= document.getElementById('inp-quartier').value;
+  document.getElementById('pwd-cache').value     = pwd;
+
+  // Simuler le succès en frontend (Django gère la vraie logique)
+  const btn = document.getElementById('btn-soumettre');
+  btn.textContent = 'Création en cours...';
+  btn.disabled = true;
+
+  // ✅ En Django, simplement : document.getElementById('form-inscription').submit();
+  setTimeout(() => {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-success').classList.add('active');
+    updateDots(5);
+  }, 1200);
+}
+</script>
+</body>
+</html>

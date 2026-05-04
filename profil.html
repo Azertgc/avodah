@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Profil prestataire</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif']},colors:{bleu:{DEFAULT:'#1A56E8',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',leger:'#64748B',fin:'#F1F5F9'}},borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.card{background:#fff;border-radius:1.25rem;box-shadow:0 4px 32px rgba(26,86,232,.10);border:1px solid rgba(26,86,232,.05)}
+.input-field{width:100%;padding:.8rem 1rem;border-radius:.875rem;border:2px solid #E2E8F0;background:#F8FAFC;font-size:.875rem;color:#0F172A;transition:all .2s;outline:none}
+.input-field:focus{border-color:#1A56E8;background:#fff;box-shadow:0 0 0 3px rgba(26,86,232,.1)}
+/* Champs dynamiques selon le service */
+.champs-service{display:none}
+.champs-service.visible{display:block}
+</style>
+</head>
+<body class="bg-slate-50">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="font-display font-bold text-xl">AVO<span style="color:#7C3AED">DAH</span></span>
+    </a>
+    <div class="flex items-center gap-3">
+      <a href="recherche.html" class="text-sm text-ardoise-leger hover:text-bleu font-medium transition-colors">← Retour aux résultats</a>
+      <a href="connexion.html" class="hidden sm:inline-flex px-4 py-2 rounded-full border-2 border-bleu text-bleu font-semibold text-sm hover:bg-bleu hover:text-white transition-all">Connexion</a>
+    </div>
+  </div>
+</nav>
+
+<div class="max-w-5xl mx-auto px-6 py-10">
+  <div class="grid lg:grid-cols-3 gap-8">
+
+    <!-- ══════════════ COLONNE GAUCHE ══════════════ -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- En-tête profil -->
+      <div class="card p-8">
+        <div class="flex items-start gap-6 flex-wrap">
+          <!-- ProfilPrestataire.photo ou initiales() -->
+          <div class="w-24 h-24 rounded-2xl gradient-brand flex items-center justify-center text-white font-display font-extrabold text-3xl flex-shrink-0">AK</div>
+          <div class="flex-1">
+            <div class="flex items-start justify-between flex-wrap gap-3 mb-3">
+              <div>
+                <!-- Utilisateur.nom_complet() -->
+                <h1 class="font-display font-extrabold text-2xl text-ardoise">Aya Kouassi</h1>
+                <!-- Utilisateur.ville + TypeService.nom -->
+                <p class="text-ardoise-leger font-medium mb-2">Garde Nounou · Cocody, Abidjan</p>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <!-- ProfilPrestataire.disponible -->
+                  <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>Disponible immédiatement
+                  </span>
+                  <!-- ProfilPrestataire.est_actif = True (validé par admin) -->
+                  <span class="px-3 py-1 rounded-full bg-bleu-pale text-bleu text-xs font-bold">Profil vérifié ✓</span>
+                </div>
+              </div>
+              <!-- Bouton favori — POST vers /favoris/toggle/<pk>/ -->
+              <form action="/favoris/toggle/1/" method="POST" class="inline">
+                <!-- {% csrf_token %} -->
+                <button type="submit" class="p-2 rounded-xl border-2 border-slate-200 hover:border-red-300 hover:bg-red-50 transition-all" title="Ajouter aux favoris">
+                  ❤️
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-100">
+          <div class="text-center">
+            <!-- ProfilPrestataire.annees_experience -->
+            <div class="font-display font-extrabold text-xl text-bleu">5 ans</div>
+            <div class="text-xs text-ardoise-leger">d'expérience</div>
+          </div>
+          <div class="text-center border-x border-slate-100">
+            <!-- ProfilPrestataire.nb_avis (calculé par signal) -->
+            <div class="font-display font-extrabold text-xl text-bleu">47</div>
+            <div class="text-xs text-ardoise-leger">avis clients</div>
+          </div>
+          <div class="text-center">
+            <!-- ProfilPrestataire.note_moyenne (calculé par signal) -->
+            <div class="font-display font-extrabold text-xl text-bleu">5.0★</div>
+            <div class="text-xs text-ardoise-leger">note moyenne</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infos personnelles -->
+      <div class="card p-6">
+        <h2 class="font-display font-bold text-lg text-ardoise mb-4">Informations</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+            <span class="text-xl">📍</span>
+            <div><div class="text-xs text-ardoise-leger">Localisation</div>
+            <!-- ⚠️ Ville visible librement, quartier précis masqué avant accord -->
+            <div class="font-semibold text-sm text-ardoise">Cocody, Abidjan</div></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+            <span class="text-xl">🗣️</span>
+            <div><div class="text-xs text-ardoise-leger">Langues</div>
+            <!-- ProfilPrestataire.langues -->
+            <div class="font-semibold text-sm text-ardoise">Français, Dioula</div></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+            <span class="text-xl">📅</span>
+            <div><div class="text-xs text-ardoise-leger">Disponibilité</div>
+            <!-- ConditionService.durees_acceptees -->
+            <div class="font-semibold text-sm text-ardoise">Mensuel / Indéterminé</div></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+            <span class="text-xl">👶</span>
+            <div><div class="text-xs text-ardoise-leger">Enfants max</div>
+            <!-- ConditionService.nb_enfant_max -->
+            <div class="font-semibold text-sm text-ardoise">2 enfants maximum</div></div>
+          </div>
+        </div>
+        <!-- ProfilPrestataire.description -->
+        <div class="mt-4 p-4 rounded-xl bg-slate-50">
+          <p class="text-sm text-ardoise-leger leading-relaxed">
+            Nounou expérimentée avec 5 ans de pratique auprès de nourrissons et enfants en bas âge. Sérieuse, ponctuelle et attentionnée.
+          </p>
+        </div>
+      </div>
+
+      <!-- ✅ OFFRES PRESTATAIRE — OffrePrestataire + ConditionService + Tarif -->
+      <div class="card p-6">
+        <h2 class="font-display font-bold text-lg text-ardoise mb-4">Offres proposées</h2>
+
+        <!-- Offre 1 : Garde Nounou -->
+        <div class="border border-slate-200 rounded-xl p-5 mb-4">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <!-- TypeService.nom -->
+              <div class="font-bold text-ardoise">Garde Nounou — Mensuelle</div>
+              <!-- OffrePrestataire.fourchette() -->
+              <div class="text-bleu font-bold text-lg mt-1">25 000 – 50 000 FCFA <span class="text-sm font-normal text-ardoise-leger">/ mois</span></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-bleu-pale text-bleu text-xs font-bold">Par mois</span>
+          </div>
+          <!-- ConditionService pour type_condition='nounou' -->
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">✓ Max 2 enfants</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ardoise text-xs font-semibold">Lun–Sam 7h–18h</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ardoise text-xs font-semibold">Mensuel ou indéterminé</span>
+          </div>
+          <!-- OffrePrestataire.description -->
+          <p class="text-xs text-ardoise-leger">Disponible pour garde permanente ou temporaire. Inclut repas simples et aide aux devoirs.</p>
+        </div>
+
+        <!-- Offre 2 : Baby-Sitter -->
+        <div class="border border-slate-200 rounded-xl p-5">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="font-bold text-ardoise">Baby-Sitter — Journalier</div>
+              <div class="text-bleu font-bold text-lg mt-1">5 000 – 10 000 FCFA <span class="text-sm font-normal text-ardoise-leger">/ enfant / jour</span></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-violet-pale text-violet text-xs font-bold">Par enfant/jour</span>
+          </div>
+          <!-- ConditionService pour type_condition='babysitter' -->
+          <div class="flex flex-wrap gap-2 mb-3">
+            <!-- ConditionService.get_jours_list() -->
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ardoise text-xs font-semibold">📅 Lun, Jeu, Sam</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ardoise text-xs font-semibold">Max 3 enfants</span>
+          </div>
+          <!-- Tarif détaillé — Tarif.nom_element + prix_unitaire -->
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <p class="text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Grille de prix</p>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="text-center p-2 rounded-lg bg-slate-50">
+                <div class="font-bold text-ardoise">1 enfant</div>
+                <div class="text-bleu font-bold">5 000 FCFA</div>
+              </div>
+              <div class="text-center p-2 rounded-lg bg-slate-50">
+                <div class="font-bold text-ardoise">2 enfants</div>
+                <div class="text-bleu font-bold">8 000 FCFA</div>
+              </div>
+              <div class="text-center p-2 rounded-lg bg-slate-50">
+                <div class="font-bold text-ardoise">3 enfants</div>
+                <div class="text-bleu font-bold">10 000 FCFA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AVIS — Avis.approuve=True uniquement -->
+      <div class="card p-6">
+        <h2 class="font-display font-bold text-lg text-ardoise mb-4">Avis clients (47)</h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full gradient-brand flex items-center justify-center text-white font-bold text-xs">CM</div>
+                <div>
+                  <!-- Avis.client.nom_complet() -->
+                  <div class="font-semibold text-sm text-ardoise">Christelle Mensah</div>
+                  <div class="text-xs text-ardoise-leger">Janvier 2025</div>
+                </div>
+              </div>
+              <!-- Avis.note -->
+              <div class="flex text-yellow-400">★★★★★</div>
+            </div>
+            <!-- ⚠️ Pas de commentaire obligatoire dans le models actuel -->
+            <!-- Avis.commentaire (TextField blank=True) -->
+            <p class="text-sm text-ardoise-leger italic">"Aya est formidable avec mes enfants. Ponctuelle et sérieuse."</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">RB</div>
+                <div>
+                  <div class="font-semibold text-sm text-ardoise">Robert Brou</div>
+                  <div class="text-xs text-ardoise-leger">Novembre 2024</div>
+                </div>
+              </div>
+              <div class="flex text-yellow-400">★★★★★</div>
+            </div>
+            <p class="text-sm text-ardoise-leger italic">"Excellent travail, très professionnelle."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ COLONNE DROITE ══════════════ -->
+    <div class="space-y-5">
+
+      <!-- ✅ FORMULAIRE DE PROPOSITION -->
+      <!-- Logique : Demande + Proposition du models -->
+      <!-- En Django : action="{% url 'envoyer_offre' presta.pk %}" method="POST" -->
+      <div class="card p-6 sticky top-24">
+        <h3 class="font-display font-bold text-ardoise mb-4">Faire une proposition</h3>
+
+        <!-- ⚠️ Connexion requise — redirige vers /connexion/?next=/prestataire/1/ -->
+        <div id="bloc-connexion-requis" class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="text-xs text-amber-800 font-semibold">
+            🔐 Connectez-vous pour envoyer une proposition
+          </p>
+          <a href="connexion.html" class="text-xs text-bleu font-bold hover:underline">→ Se connecter</a>
+        </div>
+
+        <form action="/offre/envoyer/1/" method="POST" id="form-proposition">
+          <!-- {% csrf_token %} -->
+
+          <!-- ✅ Sélection de l'offre du prestataire -->
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">
+              Offre choisie
+            </label>
+            <!-- Lié à OffrePrestataire -->
+            <select name="offre_id" class="input-field" onchange="afficherChampsService(this.value)">
+              <option value="">Choisir une offre...</option>
+              <!-- OffrePrestataire instances du prestataire -->
+              <option value="1" data-service="garde_nounou">Garde Nounou — 25 000–50 000 FCFA/mois</option>
+              <option value="2" data-service="garde_babysitter">Baby-Sitter — 5 000–10 000 FCFA/enfant/jour</option>
+            </select>
+          </div>
+
+          <!-- ✅ Prix proposé — Proposition.prix -->
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">
+              Votre prix proposé (FCFA)
+            </label>
+            <input type="number" name="prix" class="input-field" placeholder="Ex : 30000" min="1" required>
+            <p class="text-xs text-ardoise-leger mt-1">Fourchette du prestataire : <strong class="text-bleu">25 000 – 50 000 FCFA</strong></p>
+          </div>
+
+          <!-- ✅ Dates — Proposition.date_debut / date_fin -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Date de début</label>
+              <input type="date" name="date_debut" class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Date de fin</label>
+              <input type="date" name="date_fin" class="input-field">
+            </div>
+          </div>
+
+          <!-- ═══ CHAMPS DYNAMIQUES SELON LE SERVICE ═══ -->
+          <!-- Affichés selon l'offre choisie — Proposition.champs spécifiques -->
+
+          <!-- Champs : Garde Nounou -->
+          <!-- Proposition.nb_enfants, nb_mois -->
+          <div id="champs-garde_nounou" class="champs-service mb-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre d'enfants</label>
+              <select name="nb_enfants" class="input-field">
+                <option value="1">1 enfant</option>
+                <option value="2">2 enfants</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Durée</label>
+              <select name="type_garde" class="input-field">
+                <!-- ConditionService.TYPE_GARDE -->
+                <option value="mensuel">Mensuelle (préciser le nombre de mois)</option>
+                <option value="indetermine">Indéterminée</option>
+              </select>
+            </div>
+            <div id="champ-nb-mois">
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre de mois</label>
+              <!-- Proposition.nb_mois -->
+              <input type="number" name="nb_mois" class="input-field" placeholder="Ex : 6" min="1">
+            </div>
+          </div>
+
+          <!-- Champs : Baby-Sitter -->
+          <!-- Proposition.nb_enfants, nb_jours -->
+          <div id="champs-garde_babysitter" class="champs-service mb-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre d'enfants</label>
+              <!-- Proposition.nb_enfants — validé dans clean() -->
+              <select name="nb_enfants_bs" class="input-field">
+                <option value="1">1 enfant — 5 000 FCFA/jour</option>
+                <option value="2">2 enfants — 8 000 FCFA/jour</option>
+                <option value="3">3 enfants — 10 000 FCFA/jour</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre de jours</label>
+              <!-- Proposition.nb_jours -->
+              <input type="number" name="nb_jours" class="input-field" placeholder="Ex : 5" min="1">
+            </div>
+          </div>
+
+          <!-- Champs : Nettoyage Maison/Bureau -->
+          <!-- Proposition.nb_pieces, avec_vaisselle -->
+          <div id="champs-nettoyage_maison" class="champs-service mb-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre de pièces</label>
+              <!-- Proposition.nb_pieces — validé dans clean() -->
+              <input type="number" name="nb_pieces" class="input-field" placeholder="Ex : 3" min="1">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Pièces concernées</label>
+              <div class="flex flex-wrap gap-2">
+                <!-- ConditionService.pieces_dispo -->
+                <label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" name="pieces[]" value="salon"> Salon</label>
+                <label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" name="pieces[]" value="chambre"> Chambre</label>
+                <label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" name="pieces[]" value="cuisine"> Cuisine</label>
+                <label class="flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" name="pieces[]" value="douche"> Douche</label>
+              </div>
+            </div>
+            <div>
+              <label class="flex items-center gap-2 text-xs cursor-pointer">
+                <!-- Proposition.avec_vaisselle -->
+                <input type="checkbox" name="avec_vaisselle"> Avec vaisselle incluse
+              </label>
+            </div>
+          </div>
+
+          <!-- Champs : Cuisine Événement -->
+          <!-- Proposition.nb_personnes, nb_plats, type_plat -->
+          <div id="champs-cuisine_evenement" class="champs-service mb-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Mode de tarification</label>
+              <select name="mode_tarif_cuisine" class="input-field">
+                <!-- ConditionService.modes_tarif_dispo -->
+                <option value="par_personne">Par personne</option>
+                <option value="par_plat">Par plat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Nombre de personnes</label>
+              <!-- Proposition.nb_personnes -->
+              <input type="number" name="nb_personnes" class="input-field" placeholder="Ex : 50">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Type de plat</label>
+              <!-- Proposition.type_plat -->
+              <input type="text" name="type_plat" class="input-field" placeholder="Ex : Attiéké poisson, Riz sauce...">
+            </div>
+          </div>
+
+          <!-- ✅ Horaires — Proposition.horaires -->
+          <div class="mb-4">
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Horaires souhaités</label>
+            <input type="text" name="horaires" class="input-field" placeholder="Ex : Lun–Ven 7h–17h">
+          </div>
+
+          <!-- ✅ Note importante : PAS de champ message/texte libre -->
+          <div class="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-xs text-amber-800">
+              ⏱️ Le prestataire dispose de <strong>24 heures</strong> pour accepter, refuser ou contre-proposer.
+              Les coordonnées ne sont partagées qu'après accord.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">
+            Envoyer la proposition →
+          </button>
+        </form>
+      </div>
+
+      <!-- Signalement -->
+      <div class="text-center">
+        <button class="text-xs text-ardoise-leger hover:text-red-500 transition-colors">⚑ Signaler ce profil</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="mt-8 py-6 border-t border-slate-100 text-center text-xs text-ardoise-leger">
+  © 2025 AVODAH — <a href="index.html" class="text-bleu hover:underline">Retour à l'accueil</a>
+</footer>
+
+<script>
+// ✅ Affiche les champs spécifiques selon le service sélectionné
+// Correspond aux champs de Proposition (nb_enfants, nb_pieces, etc.)
+function afficherChampsService(offreId) {
+  // Cacher tous les blocs
+  document.querySelectorAll('.champs-service').forEach(el => el.classList.remove('visible'));
+
+  const select = document.querySelector('select[name="offre_id"]');
+  const option = select.options[select.selectedIndex];
+  const service = option.getAttribute('data-service');
+
+  if (service) {
+    const bloc = document.getElementById('champs-' + service);
+    if (bloc) bloc.classList.add('visible');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Comment ça marche</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif']},colors:{bleu:{DEFAULT:'#1A56E8',fonce:'#0F3DBF',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',clair:'#A78BFA',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',moyen:'#334155',leger:'#64748B',fin:'#F1F5F9'}},borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}
+</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.card{background:#fff;border-radius:1.25rem;box-shadow:0 4px 32px rgba(26,86,232,.10);border:1px solid rgba(26,86,232,.05)}
+.ligne-connecteur{position:absolute;top:2.5rem;left:calc(50% + 2.5rem);right:calc(-50% + 2.5rem);height:2px;background:linear-gradient(90deg,#1A56E8,#7C3AED);z-index:0}
+</style>
+</head>
+<body class="bg-white">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="font-display font-bold text-xl">AVO<span style="color:#7C3AED">DAH</span></span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="index.html" class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Accueil</a></li>
+      <li><a href="recherche.html" class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Trouver un prestataire</a></li>
+      <li><a href="services.html" class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Nos services</a></li>
+      <li><a href="comment.html" class="text-bleu font-semibold text-sm">Comment ça marche</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="connexion.html" class="hidden sm:inline-flex px-5 py-2.5 rounded-full border-2 border-bleu text-bleu font-semibold text-sm hover:bg-bleu hover:text-white transition-all">Connexion</a>
+      <a href="inscription.html" class="inline-flex px-5 py-2.5 rounded-full gradient-brand text-white font-semibold text-sm hover:-translate-y-0.5 transition-all">S'inscrire</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="py-20 text-center" style="background:linear-gradient(160deg,#EFF4FF 0%,#F5F3FF 50%,#fff 100%)">
+  <div class="max-w-2xl mx-auto px-6">
+    <span class="inline-block px-4 py-1.5 rounded-full bg-bleu-pale text-bleu text-xs font-bold uppercase tracking-wider mb-4">Guide d'utilisation</span>
+    <h1 class="font-display font-extrabold text-4xl lg:text-5xl text-ardoise mb-4">Comment fonctionne AVODAH ?</h1>
+    <p class="text-ardoise-leger text-lg">Simple, sécurisé et transparent — de la recherche à l'accord final</p>
+  </div>
+</section>
+
+<!-- ONGLETS CLIENT / PRESTATAIRE -->
+<section class="py-4 bg-white sticky top-16 z-40 border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 flex gap-4">
+    <button id="tab-client" onclick="switchTab('client')" class="px-6 py-2.5 rounded-full gradient-brand text-white font-bold text-sm transition-all">👨‍👩‍👧 Je suis un client</button>
+    <button id="tab-prestataire" onclick="switchTab('prestataire')" class="px-6 py-2.5 rounded-full border-2 border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">🧹 Je suis prestataire</button>
+  </div>
+</section>
+
+<!-- ÉTAPES CLIENT -->
+<div id="section-client">
+<section class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="font-display font-extrabold text-2xl text-ardoise text-center mb-16">Votre parcours en tant que <span style="color:#1A56E8">client</span></h2>
+
+    <!-- Timeline étapes -->
+    <div class="space-y-0">
+
+      <!-- Étape 1 -->
+      <div class="flex gap-8 items-start pb-12 relative">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-xl z-10">1</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#1A56E8,#7C3AED);min-height:60px"></div>
+        </div>
+        <div class="flex-1 pb-4">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Créez votre compte client</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Inscrivez-vous en quelques minutes. Renseignez votre nom, numéro de téléphone, ville et vos préférences de recherche. Votre identité reste protégée.</p>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-bleu-pale text-center">
+                <div class="text-lg mb-1">📝</div>
+                <div class="text-xs font-semibold text-bleu">Nom & contact</div>
+              </div>
+              <div class="p-3 rounded-xl bg-bleu-pale text-center">
+                <div class="text-lg mb-1">📍</div>
+                <div class="text-xs font-semibold text-bleu">Votre quartier</div>
+              </div>
+              <div class="p-3 rounded-xl bg-bleu-pale text-center">
+                <div class="text-lg mb-1">🔒</div>
+                <div class="text-xs font-semibold text-bleu">Données sécurisées</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="flex gap-8 items-start pb-12 relative">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-xl z-10">2</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#7C3AED,#1A56E8);min-height:60px"></div>
+        </div>
+        <div class="flex-1 pb-4">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Recherchez & filtrez les profils</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Utilisez notre moteur de recherche avancé pour filtrer par type de service, ville, expérience, budget, langue parlée et bien plus encore.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">🏙️ Ville</span>
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">💼 Service</span>
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">⏱️ Expérience</span>
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">💰 Budget</span>
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">🗣️ Langue</span>
+              <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise-leger text-xs font-semibold">⭐ Note</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="flex gap-8 items-start pb-12 relative">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-xl z-10">3</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#1A56E8,#7C3AED);min-height:60px"></div>
+        </div>
+        <div class="flex-1 pb-4">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Envoyez une offre structurée</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Proposez vos conditions : salaire, horaires, type de contrat. Le prestataire a <strong>24 heures</strong> pour accepter, refuser ou faire une contre-proposition.</p>
+            <!-- Mini mock messagerie -->
+            <div class="rounded-xl border border-slate-200 overflow-hidden">
+              <div class="px-4 py-3 text-xs font-bold text-white" style="background:linear-gradient(135deg,#1A56E8,#7C3AED)">💬 Système d'offres AVODAH</div>
+              <div class="p-4 space-y-3 bg-slate-50">
+                <div class="bg-white rounded-xl p-3 text-xs text-ardoise-leger border border-slate-200">
+                  <strong class="text-ardoise">Votre offre :</strong> Je propose 70 000 FCFA/mois, Lun–Sam 7h–18h, contrat permanent. Avez-vous des questions ?
+                </div>
+                <div class="ml-8 rounded-xl p-3 text-xs text-white" style="background:linear-gradient(135deg,#1A56E8,#7C3AED)">
+                  <strong>Réponse :</strong> Je peux accepter 72 000 FCFA. Si vous êtes d'accord, je confirme mon accord. 🤝
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 4 -->
+      <div class="flex gap-8 items-start">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-xl">4</div>
+        </div>
+        <div class="flex-1">
+          <div class="card p-7 border-bleu/20" style="border-color:rgba(26,86,232,.2)">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Accord trouvé → Démarrage du service</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Une fois l'accord mutuel confirmé, les coordonnées complètes sont partagées. Vous pouvez aussi utiliser notre numéro commun <strong>2121</strong> pour les appels.</p>
+            <div class="flex flex-wrap gap-3">
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50">
+                <span class="text-emerald-600 text-lg">✓</span>
+                <span class="text-xs font-semibold text-emerald-700">Coordonnées partagées</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50">
+                <span class="text-emerald-600 text-lg">✓</span>
+                <span class="text-xs font-semibold text-emerald-700">Service démarré</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50">
+                <span class="text-emerald-600 text-lg">✓</span>
+                <span class="text-xs font-semibold text-emerald-700">Laisser un avis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ÉTAPES PRESTATAIRE (caché par défaut) -->
+<div id="section-prestataire" class="hidden">
+<section class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="font-display font-extrabold text-2xl text-ardoise text-center mb-16">Votre parcours en tant que <span style="color:#7C3AED">prestataire</span></h2>
+    <div class="space-y-0">
+
+      <div class="flex gap-8 items-start pb-12">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-extrabold text-xl z-10" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">1</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#7C3AED,#1A56E8);min-height:60px"></div>
+        </div>
+        <div class="flex-1">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Créez votre profil prestataire</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Renseignez vos compétences, expérience, disponibilités et prétention salariale. Votre profil est examiné par notre équipe avant publication.</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-violet-pale"><span class="text-xs font-semibold text-violet">👤 Infos personnelles</span></div>
+              <div class="p-3 rounded-xl bg-violet-pale"><span class="text-xs font-semibold text-violet">💼 Compétences & services</span></div>
+              <div class="p-3 rounded-xl bg-violet-pale"><span class="text-xs font-semibold text-violet">💰 Prétention salariale</span></div>
+              <div class="p-3 rounded-xl bg-violet-pale"><span class="text-xs font-semibold text-violet">📅 Disponibilités</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-8 items-start pb-12">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-extrabold text-xl z-10" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">2</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#1A56E8,#7C3AED);min-height:60px"></div>
+        </div>
+        <div class="flex-1">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Vérification par l'administrateur</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Notre équipe vérifie votre identité et vos informations avant activation. Ce processus garantit la confiance des clients envers tous les profils sur AVODAH.</p>
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-amber-50 border border-amber-100">
+              <span class="text-2xl">🔍</span>
+              <p class="text-xs text-amber-800">La vérification prend généralement <strong>24–48h</strong> après soumission du profil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-8 items-start pb-12">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-extrabold text-xl z-10" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">3</div>
+          <div class="w-0.5 flex-1 mt-2" style="background:linear-gradient(180deg,#7C3AED,#1A56E8);min-height:60px"></div>
+        </div>
+        <div class="flex-1">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Recevez & négociez des offres</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Les clients vous envoient des offres via la messagerie sécurisée. Vous pouvez accepter, refuser ou proposer une contre-offre. Votre identité reste cachée jusqu'à accord.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-8 items-start">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-extrabold text-xl" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">4</div>
+        </div>
+        <div class="flex-1">
+          <div class="card p-7">
+            <h3 class="font-display font-bold text-xl text-ardoise mb-2">Démarrez et construisez votre réputation</h3>
+            <p class="text-ardoise-leger text-sm leading-relaxed mb-4">Après chaque mission, les clients laissent un avis. Plus votre note est élevée, plus vous serez mis en avant dans les résultats de recherche.</p>
+            <div class="flex items-center gap-2"><span class="text-yellow-400">★★★★★</span><span class="text-sm font-bold text-ardoise ml-1">= Plus de visibilité</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SÉCURITÉ & PROTECTION -->
+<section class="py-16" style="background:#F4F6FF">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-bleu-pale text-bleu text-xs font-bold uppercase tracking-wider mb-3">Sécurité</span>
+      <h2 class="font-display font-extrabold text-3xl text-ardoise">Votre protection, notre priorité</h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="card p-6 text-center">
+        <div class="text-3xl mb-3">🔒</div>
+        <h4 class="font-display font-bold text-sm text-ardoise mb-2">Identité protégée</h4>
+        <p class="text-xs text-ardoise-leger leading-relaxed">Vos informations personnelles restent cachées jusqu'à l'accord mutuel</p>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="text-3xl mb-3">✅</div>
+        <h4 class="font-display font-bold text-sm text-ardoise mb-2">Profils vérifiés</h4>
+        <p class="text-xs text-ardoise-leger leading-relaxed">Chaque profil est contrôlé par notre équipe administrative</p>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="text-3xl mb-3">⚖️</div>
+        <h4 class="font-display font-bold text-sm text-ardoise mb-2">Avis modérés</h4>
+        <p class="text-xs text-ardoise-leger leading-relaxed">Les avis sont examinés pour éviter les abus ou les malentendus</p>
+      </div>
+      <div class="card p-6 text-center">
+        <div class="text-3xl mb-3">🛡️</div>
+        <h4 class="font-display font-bold text-sm text-ardoise mb-2">Admin vigilant</h4>
+        <p class="text-xs text-ardoise-leger leading-relaxed">L'administrateur gère et supprime tout compte frauduleux</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 bg-white">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="font-display font-extrabold text-3xl text-ardoise">Questions fréquentes</h2>
+    </div>
+    <div class="space-y-4" id="faq">
+      <div class="card overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-ardoise text-sm">L'inscription est-elle gratuite ?</span>
+          <span class="text-bleu font-bold text-lg transition-transform" id="icon-1">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-ardoise-leger leading-relaxed" id="rep-1">Oui, l'inscription est entièrement gratuite pour les clients et les prestataires. AVODAH est conçu pour faciliter l'accès à l'emploi domestique sans barrière financière.</div>
+      </div>
+      <div class="card overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-ardoise text-sm">Comment sont vérifiés les prestataires ?</span>
+          <span class="text-bleu font-bold text-lg" id="icon-2">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-ardoise-leger leading-relaxed" id="rep-2">Notre équipe d'administration examine chaque profil soumis avant activation. Les informations d'identité et d'expérience sont contrôlées. Les profils frauduleux sont supprimés immédiatement.</div>
+      </div>
+      <div class="card overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-ardoise text-sm">Mes informations personnelles sont-elles partagées ?</span>
+          <span class="text-bleu font-bold text-lg" id="icon-3">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-ardoise-leger leading-relaxed" id="rep-3">Non. Vos informations personnelles complètes (numéro de téléphone, adresse précise) ne sont partagées qu'après accord mutuel confirmé entre le client et le prestataire.</div>
+      </div>
+      <div class="card overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-ardoise text-sm">Comment fonctionne le système d'offres ?</span>
+          <span class="text-bleu font-bold text-lg" id="icon-4">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-ardoise-leger leading-relaxed" id="rep-4">Le client envoie une offre avec ses conditions (salaire, horaires, type de contrat). Le prestataire peut accepter, refuser ou faire une contre-proposition dans les 24 heures. Ce cycle continue jusqu'à accord ou refus définitif.</div>
+      </div>
+      <div class="card overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left">
+          <span class="font-semibold text-ardoise text-sm">À quoi sert le numéro 2121 ?</span>
+          <span class="text-bleu font-bold text-lg" id="icon-5">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-sm text-ardoise-leger leading-relaxed" id="rep-5">Le 2121 est un numéro commun dédié à tous les appels entre utilisateurs de la plateforme. Il vous permet de contacter prestataires ou clients sans révéler votre numéro personnel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-12 px-6">
+  <div class="max-w-3xl mx-auto text-center rounded-xl3 p-14 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0F172A,#1e1b4b)">
+    <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full opacity-30" style="background:radial-gradient(circle,#7C3AED,transparent 70%)"></div>
+    <div class="relative z-10">
+      <h2 class="font-display font-extrabold text-3xl mb-3">Prêt à commencer ?</h2>
+      <p class="text-slate-300 mb-7">Rejoignez des centaines de familles et prestataires qui font confiance à AVODAH.</p>
+      <div class="flex justify-center gap-4 flex-wrap">
+        <a href="inscription.html" class="px-7 py-3.5 rounded-full bg-white text-bleu font-bold hover:-translate-y-1 transition-all">S'inscrire gratuitement</a>
+        <a href="recherche.html" class="px-7 py-3.5 rounded-full border-2 border-white/40 text-white font-bold hover:bg-white/10 transition-all">Parcourir les profils</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 border-t border-slate-100 text-center text-xs text-ardoise-leger">
+  © 2025 AVODAH — <a href="index.html" class="text-bleu hover:underline">Retour à l'accueil</a>
+</footer>
+
+<script>
+function switchTab(role) {
+  const isClient = role === 'client';
+  document.getElementById('section-client').classList.toggle('hidden', !isClient);
+  document.getElementById('section-prestataire').classList.toggle('hidden', isClient);
+  document.getElementById('tab-client').className = isClient
+    ? 'px-6 py-2.5 rounded-full gradient-brand text-white font-bold text-sm transition-all'
+    : 'px-6 py-2.5 rounded-full border-2 border-slate-200 text-slate-500 font-bold text-sm hover:border-bleu hover:text-bleu transition-all';
+  document.getElementById('tab-prestataire').className = !isClient
+    ? 'px-6 py-2.5 rounded-full font-bold text-sm text-white transition-all'
+    : 'px-6 py-2.5 rounded-full border-2 border-slate-200 text-slate-500 font-bold text-sm hover:border-bleu hover:text-bleu transition-all';
+  if (!isClient) document.getElementById('tab-prestataire').style.background = 'linear-gradient(135deg,#7C3AED,#A78BFA)';
+  else document.getElementById('tab-prestataire').style.background = '';
+}
+function toggleFaq(btn) {
+  const allReps = document.querySelectorAll('[id^="rep-"]');
+  const allIcons = document.querySelectorAll('[id^="icon-"]');
+  const rep = btn.nextElementSibling;
+  const icon = btn.querySelector('span:last-child');
+  const isOpen = !rep.classList.contains('hidden');
+  allReps.forEach(r => r.classList.add('hidden'));
+  allIcons.forEach(i => { i.textContent = '+'; i.style.transform = ''; });
+  if (!isOpen) {
+    rep.classList.remove('hidden');
+    icon.textContent = '−';
+  }
+}
+</script>
+</body>
+</html>

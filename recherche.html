@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Rechercher un prestataire</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif']},colors:{bleu:{DEFAULT:'#1A56E8',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',leger:'#64748B',fin:'#F1F5F9'}},borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.card{background:#fff;border-radius:1.25rem;box-shadow:0 4px 32px rgba(26,86,232,.10);border:1px solid rgba(26,86,232,.05);transition:all .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(26,86,232,.18)}
+.input-field{width:100%;padding:.75rem 1rem;border-radius:.75rem;border:2px solid #E2E8F0;background:#F8FAFC;font-size:.875rem;color:#0F172A;transition:all .2s;outline:none}
+.input-field:focus{border-color:#1A56E8;background:#fff;box-shadow:0 0 0 3px rgba(26,86,232,.1)}
+select.input-field{-webkit-appearance:none;appearance:none}
+</style>
+</head>
+<body class="bg-slate-50">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="font-display font-bold text-xl">AVO<span style="color:#7C3AED">DAH</span></span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="index.html"     class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Accueil</a></li>
+      <li><a href="recherche.html" class="text-bleu font-semibold text-sm">Trouver un prestataire</a></li>
+      <li><a href="services.html"  class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Nos services</a></li>
+      <li><a href="comment.html"   class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Comment ça marche</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="connexion.html"   class="hidden sm:inline-flex px-5 py-2.5 rounded-full border-2 border-bleu text-bleu font-semibold text-sm hover:bg-bleu hover:text-white transition-all">Connexion</a>
+      <a href="inscription.html" class="inline-flex px-5 py-2.5 rounded-full gradient-brand text-white font-semibold text-sm hover:-translate-y-0.5 transition-all">S'inscrire</a>
+    </div>
+  </div>
+</nav>
+
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="mb-8">
+    <h1 class="font-display font-extrabold text-3xl lg:text-4xl text-ardoise mb-2">Rechercher un prestataire</h1>
+    <p class="text-ardoise-leger">Filtrez par service, ville, note et disponibilité</p>
+  </div>
+
+  <div class="flex gap-8 items-start">
+
+    <!-- ══════════════ SIDEBAR FILTRES ══════════════ -->
+    <!-- ✅ Filtres GET → vue Django recherche() -->
+    <!-- En Django : action="{% url 'recherche' %}" method="GET" -->
+    <aside class="hidden lg:block w-72 flex-shrink-0">
+      <form action="/recherche/" method="GET" class="card p-6 sticky top-24">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-display font-bold text-ardoise">Filtres</h2>
+          <a href="/recherche/" class="text-xs text-bleu font-semibold hover:underline">Réinitialiser</a>
+        </div>
+
+        <div class="space-y-5">
+
+          <!-- ✅ Service.NOM_CHOICES — filtre par service -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Type de service</label>
+            <select name="service" class="input-field">
+              <option value="">Tous les services</option>
+              <!-- Service.NOM_CHOICES -->
+              <option value="nettoyage_maison">Nettoyage Maison</option>
+              <option value="nettoyage_bureau">Nettoyage Bureau</option>
+              <option value="grand_menage">Grand Ménage / Cérémonie</option>
+              <option value="lessive">Lessive</option>
+              <option value="vaisselle">Vaisselle</option>
+              <option value="garde_nounou">Garde Nounou</option>
+              <option value="garde_babysitter">Garde Baby-Sitter</option>
+              <option value="cuisine_evenement">Cuisine Événement</option>
+            </select>
+          </div>
+
+          <!-- ✅ Utilisateur.ville -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Ville / Quartier</label>
+            <select name="ville" class="input-field">
+              <option value="">Toute la ville</option>
+              <option value="Cocody">Cocody</option>
+              <option value="Plateau">Plateau</option>
+              <option value="Marcory">Marcory</option>
+              <option value="Yopougon">Yopougon</option>
+              <option value="Abobo">Abobo</option>
+              <option value="Adjamé">Adjamé</option>
+              <option value="Treichville">Treichville</option>
+            </select>
+          </div>
+
+          <!-- ✅ OffrePrestataire.MODE_TARIFICATION -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Mode de tarification</label>
+            <select name="mode_tarification" class="input-field">
+              <option value="">Tous</option>
+              <option value="par_mois">Par mois</option>
+              <option value="par_jour">Par jour</option>
+              <option value="par_enfant">Par enfant / jour</option>
+              <option value="par_piece">Par pièce</option>
+              <option value="par_vetement">Par vêtement</option>
+              <option value="par_element">Par élément</option>
+              <option value="par_personne">Par personne</option>
+              <option value="par_plat">Par plat</option>
+              <option value="forfait">Forfait</option>
+            </select>
+          </div>
+
+          <!-- ✅ OffrePrestataire.prix_max — budget max client -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Budget max (FCFA)</label>
+            <input type="number" name="budget_max" class="input-field" placeholder="Ex : 50 000" min="0">
+          </div>
+
+          <!-- ✅ ProfilPrestataire.note_moyenne -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Note minimale</label>
+            <div class="flex gap-2">
+              <button type="button" onclick="setNote(4, this)" class="flex-1 py-2 rounded-lg bg-bleu-pale text-bleu text-xs font-bold">4★+</button>
+              <button type="button" onclick="setNote(3, this)" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">3★+</button>
+              <button type="button" onclick="setNote(0, this)" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">Tous</button>
+            </div>
+            <input type="hidden" name="note_min" id="note-min-input" value="0">
+          </div>
+
+          <!-- ✅ ProfilPrestataire.annees_experience -->
+          <div>
+            <label class="block text-xs font-bold text-ardoise-leger uppercase tracking-wider mb-2">Expérience minimale</label>
+            <select name="exp_min" class="input-field">
+              <option value="0">Peu importe</option>
+              <option value="1">1 an et +</option>
+              <option value="3">3 ans et +</option>
+              <option value="5">5 ans et +</option>
+            </select>
+          </div>
+
+          <!-- ✅ ProfilPrestataire.disponible -->
+          <div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" name="disponible_seulement" value="1" class="w-4 h-4 rounded">
+              <span class="text-sm text-ardoise font-medium">Disponibles uniquement</span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-0.5 transition-all">
+            Appliquer les filtres
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ══════════════ RÉSULTATS ══════════════ -->
+    <div class="flex-1">
+
+      <!-- Barre de recherche + tri -->
+      <div class="flex gap-3 mb-5 flex-wrap">
+        <div class="flex-1 relative">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <!-- ✅ Recherche par nom : Utilisateur.first_name / last_name -->
+          <input type="text" name="q" class="input-field pl-11" placeholder="Rechercher par nom...">
+        </div>
+        <!-- ✅ Tri par note_moyenne ou prix_min -->
+        <select name="tri" class="input-field w-auto pr-8">
+          <option value="-note_moyenne">Note (↓)</option>
+          <option value="prix_min">Prix min (↑)</option>
+          <option value="-annees_experience">Expérience (↓)</option>
+        </select>
+      </div>
+
+      <!-- Compteur résultats -->
+      <!-- En Django : <span>{{ total }}</span> prestataires trouvés -->
+      <div class="flex items-center justify-between mb-5">
+        <p class="text-sm text-ardoise-leger">
+          <span class="font-bold text-ardoise">24 prestataires</span> trouvés
+        </p>
+      </div>
+
+      <!-- ✅ Grille de cartes prestataires -->
+      <!-- En Django : {% for presta in page_obj %} -->
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <!-- Carte 1 — Garde Nounou, disponible=True -->
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-start gap-4">
+            <!-- ProfilPrestataire.photo ou Utilisateur.initiales() -->
+            <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-bold text-lg flex-shrink-0">AK</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between">
+                <div>
+                  <!-- Utilisateur.nom_complet() -->
+                  <div class="font-bold text-ardoise">Aya Kouassi</div>
+                  <!-- TypeService.nom + Utilisateur.ville -->
+                  <div class="text-xs text-ardoise-leger">Garde Nounou · Cocody</div>
+                </div>
+                <!-- ProfilPrestataire.disponible -->
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex-shrink-0 ml-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Libre
+                </span>
+              </div>
+              <!-- ProfilPrestataire.note_moyenne (calculé via signal) -->
+              <div class="flex items-center gap-1 mt-1.5">
+                <span class="text-yellow-400 text-sm">★★★★★</span>
+                <span class="text-xs font-semibold text-ardoise ml-1">5.0 (47 avis)</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4">
+            <!-- TypeService tags -->
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-full bg-bleu-pale text-bleu text-xs font-semibold">Garde Nounou</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-pale text-violet text-xs font-semibold">Mensuel</span>
+            </div>
+            <!-- ConditionService.nb_enfant_max + ProfilPrestataire.annees_experience -->
+            <div class="text-xs text-ardoise-leger">⏱ 5 ans exp. · 👶 Max 2 enfants · 📍 Cocody</div>
+          </div>
+          <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+            <!-- OffrePrestataire.fourchette() -->
+            <div class="text-sm font-bold">
+              <span class="text-bleu">25 000 – 50 000 FCFA</span>
+              <span class="text-ardoise-leger font-normal text-xs"> / mois</span>
+            </div>
+            <!-- Lien vers profil → /prestataire/<pk>/ -->
+            <a href="profil.html" class="px-4 py-1.5 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+          </div>
+        </div>
+
+        <!-- Carte 2 — Nettoyage Maison -->
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-lg flex-shrink-0" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">MB</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="font-bold text-ardoise">Marie-Belle Traoré</div>
+                  <div class="text-xs text-ardoise-leger">Nettoyage Maison · Plateau</div>
+                </div>
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex-shrink-0 ml-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Libre
+                </span>
+              </div>
+              <div class="flex items-center gap-1 mt-1.5">
+                <span class="text-yellow-400 text-sm">★★★★</span><span class="text-slate-300 text-sm">★</span>
+                <span class="text-xs font-semibold text-ardoise ml-1">4.8 (31 avis)</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4">
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-full bg-bleu-pale text-bleu text-xs font-semibold">Ménage</span>
+              <!-- ConditionService.avec_lessive -->
+              <span class="px-2 py-0.5 rounded-full bg-bleu-pale text-bleu text-xs font-semibold">Avec lessive</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-pale text-violet text-xs font-semibold">Par pièce</span>
+            </div>
+            <div class="text-xs text-ardoise-leger">⏱ 3 ans exp. · 📍 Plateau</div>
+          </div>
+          <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+            <div class="text-sm font-bold">
+              <span class="text-bleu">3 000 – 10 000 FCFA</span>
+              <span class="text-ardoise-leger font-normal text-xs"> / pièce</span>
+            </div>
+            <a href="profil.html" class="px-4 py-1.5 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+          </div>
+        </div>
+
+        <!-- Carte 3 — Baby-Sitter, disponible=False -->
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-lg flex-shrink-0" style="background:linear-gradient(135deg,#059669,#0D9488)">FD</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="font-bold text-ardoise">Fatou Diabaté</div>
+                  <div class="text-xs text-ardoise-leger">Baby-Sitter · Marcory</div>
+                </div>
+                <!-- ProfilPrestataire.disponible = False -->
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-xs font-bold flex-shrink-0 ml-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>En poste
+                </span>
+              </div>
+              <div class="flex items-center gap-1 mt-1.5">
+                <span class="text-yellow-400 text-sm">★★★★★</span>
+                <span class="text-xs font-semibold text-ardoise ml-1">4.9 (19 avis)</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4">
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-full bg-bleu-pale text-bleu text-xs font-semibold">Baby-Sitter</span>
+              <!-- ConditionService.get_jours_list() -->
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-ardoise text-xs font-semibold">Lun, Jeu, Sam</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-pale text-violet text-xs font-semibold">Par enfant/jour</span>
+            </div>
+            <div class="text-xs text-ardoise-leger">⏱ 7 ans exp. · 👶 Max 3 enfants · 📍 Marcory</div>
+          </div>
+          <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+            <div class="text-sm font-bold">
+              <span class="text-bleu">5 000 – 10 000 FCFA</span>
+              <span class="text-ardoise-leger font-normal text-xs"> / enfant/jour</span>
+            </div>
+            <a href="profil.html" class="px-4 py-1.5 rounded-full border-2 border-bleu text-bleu text-xs font-bold hover:bg-bleu hover:text-white transition-all">Voir profil</a>
+          </div>
+        </div>
+
+        <!-- Carte 4 — Cuisine Événement -->
+        <div class="card bg-white overflow-hidden">
+          <div class="p-5 flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-lg flex-shrink-0" style="background:linear-gradient(135deg,#DC2626,#EA580C)">NK</div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="font-bold text-ardoise">Nadège Kouamé</div>
+                  <div class="text-xs text-ardoise-leger">Cuisine Événement · Yopougon</div>
+                </div>
+                <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex-shrink-0 ml-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Libre
+                </span>
+              </div>
+              <div class="flex items-center gap-1 mt-1.5">
+                <span class="text-yellow-400 text-sm">★★★★</span><span class="text-slate-300 text-sm">★</span>
+                <span class="text-xs font-semibold text-ardoise ml-1">4.6 (8 avis)</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-4">
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2 py-0.5 rounded-full bg-bleu-pale text-bleu text-xs font-semibold">Cuisine</span>
+              <!-- ConditionService.peut_fournir -->
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Fournit les ingrédients</span>
+              <span class="px-2 py-0.5 rounded-full bg-violet-pale text-violet text-xs font-semibold">Par personne</span>
+            </div>
+            <div class="text-xs text-ardoise-leger">⏱ 2 ans exp. · 📍 Yopougon</div>
+          </div>
+          <div class="px-5 py-3 border-t border-slate-100 flex justify-between items-center">
+            <div class="text-sm font-bold">
+              <span class="text-bleu">1 500 – 3 000 FCFA</span>
+              <span class="text-ardoise-leger font-normal text-xs"> / personne</span>
+            </div>
+            <a href="profil.html" class="px-4 py-1.5 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+          </div>
+        </div>
+
+      </div>
+      <!-- En Django : {% endfor %} -->
+
+      <!-- Pagination -->
+      <!-- En Django : {% if page_obj.has_other_pages %} -->
+      <div class="flex justify-center gap-2 mt-8">
+        <button class="w-9 h-9 rounded-full bg-bleu text-white font-bold text-sm">1</button>
+        <button class="w-9 h-9 rounded-full bg-white border border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">2</button>
+        <button class="w-9 h-9 rounded-full bg-white border border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">3</button>
+        <button class="w-9 h-9 rounded-full bg-white border border-slate-200 text-ardoise-leger font-bold text-sm hover:border-bleu hover:text-bleu transition-all">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="mt-12 py-8 border-t border-slate-100 text-center text-xs text-ardoise-leger">
+  © 2025 AVODAH — <a href="index.html" class="text-bleu hover:underline">Retour à l'accueil</a>
+</footer>
+
+<script>
+// Boutons de note — met à jour le champ caché
+function setNote(val, btn) {
+  document.getElementById('note-min-input').value = val;
+  document.querySelectorAll('[onclick^="setNote"]').forEach(b => {
+    b.className = 'flex-1 py-2 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold';
+  });
+  btn.className = 'flex-1 py-2 rounded-lg bg-bleu-pale text-bleu text-xs font-bold';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVODAH — Services Domestiques à Abidjan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:['Plus Jakarta Sans','sans-serif']},
+colors:{bleu:{DEFAULT:'#1A56E8',fonce:'#0F3DBF',pale:'#EFF4FF'},violet:{DEFAULT:'#7C3AED',clair:'#A78BFA',pale:'#F5F3FF'},ardoise:{DEFAULT:'#0F172A',moyen:'#334155',leger:'#64748B',fin:'#F1F5F9'}},
+borderRadius:{xl2:'1.25rem',xl3:'1.75rem'}}}}
+</script>
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#0F172A}
+.font-display{font-family:'Syne',sans-serif}
+.gradient-brand{background:linear-gradient(135deg,#1A56E8,#7C3AED)}
+.card{background:#fff;border-radius:1.25rem;box-shadow:0 4px 32px rgba(26,86,232,.10);border:1px solid rgba(26,86,232,.05);transition:all .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(26,86,232,.18)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both}
+.s1{animation-delay:.1s}.s2{animation-delay:.2s}.s3{animation-delay:.3s}
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR — liens directs, plus de modal
+═══════════════════════════════════════════ -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="font-display font-bold text-xl text-ardoise">AVO<span style="color:#7C3AED">DAH</span></span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="index.html"     class="text-bleu font-semibold text-sm">Accueil</a></li>
+      <li><a href="recherche.html" class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Trouver un prestataire</a></li>
+      <li><a href="services.html"  class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Nos services</a></li>
+      <li><a href="comment.html"   class="text-slate-500 hover:text-bleu font-medium text-sm transition-colors">Comment ça marche</a></li>
+    </ul>
+    <!-- ✅ Liens directs vers les vraies pages — plus de modal JS -->
+    <div class="flex items-center gap-3">
+      <a href="connexion.html"   class="hidden sm:inline-flex px-5 py-2.5 rounded-full border-2 border-bleu text-bleu font-semibold text-sm hover:bg-bleu hover:text-white transition-all">Connexion</a>
+      <a href="inscription.html" class="inline-flex px-5 py-2.5 rounded-full gradient-brand text-white font-semibold text-sm hover:-translate-y-0.5 transition-all">S'inscrire</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="relative overflow-hidden pt-20 pb-16" style="background:linear-gradient(160deg,#F0F4FF 0%,#F8F5FF 50%,#fff 100%)">
+  <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full opacity-25" style="background:radial-gradient(circle,#7C3AED,transparent 70%)"></div>
+  <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full opacity-15" style="background:radial-gradient(circle,#1A56E8,transparent 70%)"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Gauche -->
+      <div>
+        <div class="fade-up mb-4">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-violet-pale text-violet text-xs font-bold uppercase tracking-wider">✦ Plateforme sécurisée · Abidjan</span>
+        </div>
+        <h1 class="fade-up s1 font-display font-extrabold text-5xl lg:text-6xl leading-tight text-ardoise mb-5">
+          Trouvez le bon<br>
+          <span style="background:linear-gradient(135deg,#1A56E8,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent">prestataire</span><br>
+          domestique
+        </h1>
+        <p class="fade-up s2 text-ardoise-leger text-lg leading-relaxed mb-8 max-w-lg">
+          AVODAH connecte les familles d'Abidjan avec des nounous, femmes de ménage et aides à domicile — via un système d'offres sécurisé, sans échange de coordonnées avant accord.
+        </p>
+        <div class="fade-up s3 flex flex-wrap gap-3 mb-10">
+          <!-- ✅ Liens vers vraies pages Django -->
+          <a href="recherche.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full gradient-brand text-white font-bold text-sm hover:-translate-y-1 hover:shadow-xl transition-all">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Chercher un prestataire
+          </a>
+          <a href="inscription.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-bleu text-bleu font-bold text-sm hover:bg-bleu hover:text-white transition-all">
+            Proposer mes services
+          </a>
+        </div>
+        <!-- Stats basées sur ProfilPrestataire et Utilisateur -->
+        <div class="flex gap-8">
+          <div>
+            <div class="font-display font-extrabold text-3xl text-bleu">500+</div>
+            <div class="text-xs text-ardoise-leger font-medium">Prestataires vérifiés</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-3xl text-bleu">1 200+</div>
+            <div class="text-xs text-ardoise-leger font-medium">Clients satisfaits</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-3xl text-bleu">4.8★</div>
+            <div class="text-xs text-ardoise-leger font-medium">Note moyenne</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite — cartes prestataires (données issues de ProfilPrestataire) -->
+      <div class="hidden lg:flex flex-col gap-4 float">
+        <!-- Carte prestataire 1 — disponible=True, note_moyenne auto -->
+        <div class="card p-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full gradient-brand flex items-center justify-center text-white font-display font-bold text-xl flex-shrink-0">AK</div>
+          <div class="flex-1">
+            <div class="font-bold text-ardoise">Aya Kouassi</div>
+            <div class="text-xs text-ardoise-leger mb-1">Garde Nounou · Cocody</div>
+            <!-- fourchette prix_min–prix_max / mode_tarification -->
+            <div class="text-xs font-semibold text-bleu mb-1">25 000 – 50 000 FCFA / mois</div>
+            <div class="flex items-center gap-1">
+              <span class="text-yellow-400 text-sm">★★★★★</span>
+              <span class="text-xs font-semibold text-ardoise ml-1">5.0 (47 avis)</span>
+            </div>
+          </div>
+          <!-- disponible=True → badge vert -->
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex-shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Libre
+          </span>
+        </div>
+
+        <!-- Carte services rapides (NOM_CHOICES du models) -->
+        <div class="card p-5">
+          <div class="text-xs font-bold text-ardoise-moyen mb-3">🔍 Services disponibles</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-bleu text-white text-xs font-semibold">Garde Nounou</span>
+            <span class="px-3 py-1.5 rounded-full bg-violet-pale text-violet text-xs font-semibold">Ménage</span>
+            <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise text-xs font-semibold">Lessive</span>
+            <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise text-xs font-semibold">Vaisselle</span>
+            <span class="px-3 py-1.5 rounded-full bg-ardoise-fin text-ardoise text-xs font-semibold">Cuisine</span>
+          </div>
+        </div>
+
+        <!-- Carte prestataire 2 — disponible=False → badge rouge -->
+        <div class="card p-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-display font-bold text-xl flex-shrink-0" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">MB</div>
+          <div class="flex-1">
+            <div class="font-bold text-ardoise">Marie-Belle Traoré</div>
+            <div class="text-xs text-ardoise-leger mb-1">Nettoyage Maison · Plateau</div>
+            <div class="text-xs font-semibold text-bleu mb-1">3 000 – 10 000 FCFA / pièce</div>
+            <div class="flex items-center gap-1">
+              <span class="text-yellow-400 text-sm">★★★★</span><span class="text-slate-300 text-sm">★</span>
+              <span class="text-xs font-semibold text-ardoise ml-1">4.8 (31 avis)</span>
+            </div>
+          </div>
+          <!-- disponible=False -->
+          <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold flex-shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>En poste
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     8 SERVICES (NOM_CHOICES du models.Service)
+═══════════════════════════════════════════ -->
+<section class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-bleu-pale text-bleu text-xs font-bold uppercase tracking-wider mb-3">Nos services</span>
+      <h2 class="font-display font-extrabold text-3xl text-ardoise">8 types de services disponibles</h2>
+      <p class="text-ardoise-leger mt-2 text-sm">Correspondant aux services de la plateforme</p>
+    </div>
+    <!-- Grid des 8 NOM_CHOICES -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <a href="recherche.html?service=nettoyage_maison" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🏠</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Nettoyage Maison</div>
+        <div class="text-xs text-ardoise-leger mt-1">3 000–10 000 / pièce</div>
+      </a>
+      <a href="recherche.html?service=nettoyage_bureau" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🏢</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Nettoyage Bureau</div>
+        <div class="text-xs text-ardoise-leger mt-1">3 000–10 000 / pièce</div>
+      </a>
+      <a href="recherche.html?service=grand_menage" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🎉</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Grand Ménage / Cérémonie</div>
+        <div class="text-xs text-ardoise-leger mt-1">Forfait global</div>
+      </a>
+      <a href="recherche.html?service=lessive" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">👕</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Lessive</div>
+        <div class="text-xs text-ardoise-leger mt-1">Prix / vêtement</div>
+      </a>
+      <a href="recherche.html?service=vaisselle" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🍽️</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Vaisselle</div>
+        <div class="text-xs text-ardoise-leger mt-1">Prix / élément</div>
+      </a>
+      <a href="recherche.html?service=garde_nounou" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">👶</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Garde Nounou</div>
+        <div class="text-xs text-ardoise-leger mt-1">25 000–50 000 / mois</div>
+      </a>
+      <a href="recherche.html?service=garde_babysitter" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🧒</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Garde Baby-Sitter</div>
+        <div class="text-xs text-ardoise-leger mt-1">Prix / enfant / jour</div>
+      </a>
+      <a href="recherche.html?service=cuisine_evenement" class="card p-5 text-center group cursor-pointer">
+        <div class="text-3xl mb-2">🍳</div>
+        <div class="font-bold text-xs text-ardoise group-hover:text-bleu transition-colors">Cuisine Événement</div>
+        <div class="text-xs text-ardoise-leger mt-1">Prix / personne ou plat</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRESTATAIRES MIS EN AVANT
+     Données : ProfilPrestataire + OffrePrestataire
+═══════════════════════════════════════════ -->
+<section class="py-16" style="background:#F4F6FF">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex justify-between items-end mb-10 flex-wrap gap-4">
+      <div>
+        <span class="inline-block px-4 py-1.5 rounded-full bg-bleu-pale text-bleu text-xs font-bold uppercase tracking-wider mb-3">Profils vérifiés</span>
+        <h2 class="font-display font-extrabold text-3xl text-ardoise">Prestataires disponibles</h2>
+        <p class="text-ardoise-leger mt-1 text-sm">Tous les profils sont activés par notre administrateur</p>
+      </div>
+      <a href="recherche.html" class="inline-flex px-5 py-2.5 rounded-full border-2 border-bleu text-bleu font-semibold text-sm hover:bg-bleu hover:text-white transition-all">Voir tous →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Carte prestataire — basée sur ProfilPrestataire + OffrePrestataire -->
+      <div class="card bg-white overflow-hidden">
+        <div class="p-6 flex items-start gap-4">
+          <div class="w-16 h-16 rounded-full gradient-brand flex items-center justify-center text-white font-display font-bold text-xl flex-shrink-0">AK</div>
+          <div>
+            <div class="font-bold text-ardoise">Aya Kouassi</div>
+            <!-- TypeService.nom -->
+            <div class="text-xs text-ardoise-leger mb-2">Garde Nounou · Cocody</div>
+            <!-- ProfilPrestataire.disponible -->
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Disponible
+            </span>
+          </div>
+        </div>
+        <div class="px-6 pb-4">
+          <!-- ConditionService : nb_enfants_max, durees_acceptees, horaires -->
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-bleu-pale text-bleu font-semibold">Max 2 enfants</span>
+            <span class="px-2.5 py-1 rounded-full bg-violet-pale text-violet font-semibold">Mensuel / Indét.</span>
+          </div>
+          <!-- OffrePrestataire.fourchette() -->
+          <div class="text-xs font-bold text-bleu mb-2">25 000 – 50 000 FCFA / mois</div>
+          <!-- ProfilPrestataire.annees_experience -->
+          <div class="text-xs text-ardoise-leger mb-2">⏱ 5 ans · 🗣 Français, Dioula · 📍 Cocody</div>
+          <!-- ProfilPrestataire.note_moyenne (calculé par signal) -->
+          <div class="flex items-center gap-1"><span class="text-yellow-400">★★★★★</span><span class="text-xs font-semibold ml-1">5.0 (47 avis)</span></div>
+        </div>
+        <div class="px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+          <div class="text-xs text-ardoise-leger">Prétention min. <span class="font-bold text-bleu">25 000 FCFA</span></div>
+          <!-- Lien vers profil.html → /prestataire/<pk>/ en Django -->
+          <a href="profil.html" class="px-4 py-2 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+        </div>
+      </div>
+
+      <!-- Carte 2 -->
+      <div class="card bg-white overflow-hidden">
+        <div class="p-6 flex items-start gap-4">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-display font-bold text-xl flex-shrink-0" style="background:linear-gradient(135deg,#7C3AED,#C084FC)">MB</div>
+          <div>
+            <div class="font-bold text-ardoise">Marie-Belle Traoré</div>
+            <div class="text-xs text-ardoise-leger mb-2">Nettoyage Maison · Plateau</div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Disponible
+            </span>
+          </div>
+        </div>
+        <div class="px-6 pb-4">
+          <!-- ConditionService : pieces_dispo, avec_vaisselle, avec_lessive -->
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-bleu-pale text-bleu font-semibold">Salon, Chambre, Cuisine</span>
+            <span class="px-2.5 py-1 rounded-full bg-violet-pale text-violet font-semibold">Avec lessive</span>
+          </div>
+          <div class="text-xs font-bold text-bleu mb-2">3 000 – 10 000 FCFA / pièce</div>
+          <div class="text-xs text-ardoise-leger mb-2">⏱ 3 ans · 📍 Plateau</div>
+          <div class="flex items-center gap-1"><span class="text-yellow-400">★★★★</span><span class="text-slate-300">★</span><span class="text-xs font-semibold ml-1">4.8 (31 avis)</span></div>
+        </div>
+        <div class="px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+          <div class="text-xs text-ardoise-leger">Prétention min. <span class="font-bold text-bleu">3 000 FCFA</span></div>
+          <a href="profil.html" class="px-4 py-2 rounded-full gradient-brand text-white text-xs font-bold hover:-translate-y-0.5 transition-all">Voir profil</a>
+        </div>
+      </div>
+
+      <!-- Carte 3 — disponible=False -->
+      <div class="card bg-white overflow-hidden">
+        <div class="p-6 flex items-start gap-4">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center text-white font-display font-bold text-xl flex-shrink-0" style="background:linear-gradient(135deg,#059669,#0D9488)">FD</div>
+          <div>
+            <div class="font-bold text-ardoise">Fatou Diabaté</div>
+            <div class="text-xs text-ardoise-leger mb-2">Baby-Sitter · Marcory</div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500 inline-block"></span>En poste
+            </span>
+          </div>
+        </div>
+        <div class="px-6 pb-4">
+          <!-- ConditionService : jours_disponibles, grille_prix -->
+          <div class="flex flex-wrap gap-2 mb-3 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-bleu-pale text-bleu font-semibold">Lun, Jeu, Sam</span>
+            <span class="px-2.5 py-1 rounded-full bg-violet-pale text-violet font-semibold">Max 3 enfants</span>
+          </div>
+          <div class="text-xs font-bold text-bleu mb-2">5 000 – 10 000 FCFA / enfant / jour</div>
+          <div class="text-xs text-ardoise-leger mb-2">⏱ 7 ans · 📍 Marcory</div>
+          <div class="flex items-center gap-1"><span class="text-yellow-400">★★★★★</span><span class="text-xs font-semibold ml-1">4.9 (19 avis)</span></div>
+        </div>
+        <div class="px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+          <div class="text-xs text-ardoise-leger">Prétention min. <span class="font-bold text-bleu">5 000 FCFA</span></div>
+          <a href="profil.html" class="px-4 py-2 rounded-full border-2 border-bleu text-bleu text-xs font-bold hover:bg-bleu hover:text-white transition-all">Voir profil</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COMMENT ÇA MARCHE — Logique formulaires
+═══════════════════════════════════════════ -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <h2 class="font-display font-extrabold text-3xl text-ardoise mb-2">Comment fonctionne AVODAH ?</h2>
+      <p class="text-ardoise-leger">Un système d'offres sécurisé — sans échange de coordonnées avant accord</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="text-center p-6 rounded-xl" style="background:#F0F4FF">
+        <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-lg mx-auto mb-4">1</div>
+        <h3 class="font-display font-bold text-sm text-ardoise mb-2">Inscription</h3>
+        <p class="text-xs text-ardoise-leger">Client ou Prestataire — profil validé par l'admin</p>
+      </div>
+      <div class="text-center p-6 rounded-xl" style="background:#F5F3FF">
+        <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-lg mx-auto mb-4">2</div>
+        <h3 class="font-display font-bold text-sm text-ardoise mb-2">Le client cherche</h3>
+        <p class="text-xs text-ardoise-leger">Il consulte les offres avec fourchette de prix et conditions</p>
+      </div>
+      <div class="text-center p-6 rounded-xl" style="background:#F0F4FF">
+        <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-lg mx-auto mb-4">3</div>
+        <h3 class="font-display font-bold text-sm text-ardoise mb-2">Envoi de proposition</h3>
+        <!-- ✅ Logique Proposition : formulaire, pas de chat -->
+        <p class="text-xs text-ardoise-leger">Le client adapte prix et conditions via formulaire. Le prestataire a 24h pour répondre</p>
+      </div>
+      <div class="text-center p-6 rounded-xl" style="background:#F0FDF4">
+        <div class="w-12 h-12 rounded-full gradient-brand flex items-center justify-center text-white font-display font-extrabold text-lg mx-auto mb-4">4</div>
+        <h3 class="font-display font-bold text-sm text-ardoise mb-2">Accord → Coordonnées</h3>
+        <!-- ✅ coordonnees_visibles() du models Demande -->
+        <p class="text-xs text-ardoise-leger">Les coordonnées ne sont révélées qu'après accord mutuel confirmé</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA — Inscription directe (pas de modal)
+═══════════════════════════════════════════ -->
+<section class="py-16 px-6">
+  <div class="max-w-4xl mx-auto text-center rounded-xl3 p-14 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#0F172A,#1e1b4b)">
+    <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full opacity-30" style="background:radial-gradient(circle,#7C3AED,transparent 70%)"></div>
+    <div class="relative z-10">
+      <h2 class="font-display font-extrabold text-3xl mb-3">Rejoignez AVODAH dès aujourd'hui</h2>
+      <p class="text-slate-300 mb-7">Famille ou prestataire, créez votre compte gratuitement.</p>
+      <div class="flex justify-center gap-4 flex-wrap mb-5">
+        <!-- ✅ Liens directs — role pré-sélectionné via query param -->
+        <a href="inscription.html?role=client"      class="px-7 py-3.5 rounded-full bg-white text-bleu font-bold hover:-translate-y-1 transition-all">Je suis un client</a>
+        <a href="inscription.html?role=prestataire" class="px-7 py-3.5 rounded-full border-2 border-white/40 text-white font-bold hover:bg-white/10 transition-all">Je suis prestataire</a>
+      </div>
+      <div class="flex justify-center flex-wrap gap-3 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/80 border border-white/20">✓ Inscription gratuite</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/80 border border-white/20">✓ Profil validé par admin</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/10 text-white/80 border border-white/20">✓ Coordonnées protégées</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ardoise text-white/70 pt-12 pb-8">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg gradient-brand flex items-center justify-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="font-display font-bold text-white">AVO<span style="color:#A78BFA">DAH</span></span>
+        </div>
+        <p class="text-sm opacity-60 leading-relaxed">Plateforme sécurisée de services domestiques à Abidjan.</p>
+      </div>
+      <div>
+        <div class="font-display font-bold text-white text-sm mb-4">Plateforme</div>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="recherche.html" class="hover:text-white transition-colors">Trouver un prestataire</a></li>
+          <li><a href="inscription.html?role=prestataire" class="hover:text-white transition-colors">Proposer ses services</a></li>
+          <li><a href="comment.html" class="hover:text-white transition-colors">Comment ça marche</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-display font-bold text-white text-sm mb-4">Services</div>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="recherche.html?service=garde_nounou"    class="hover:text-white transition-colors">Garde Nounou</a></li>
+          <li><a href="recherche.html?service=nettoyage_maison" class="hover:text-white transition-colors">Nettoyage Maison</a></li>
+          <li><a href="recherche.html?service=lessive"          class="hover:text-white transition-colors">Lessive</a></li>
+          <li><a href="recherche.html?service=cuisine_evenement" class="hover:text-white transition-colors">Cuisine Événement</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-display font-bold text-white text-sm mb-4">Aide</div>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="comment.html" class="hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Nous contacter</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-6 flex justify-between items-center flex-wrap gap-4">
+      <p class="text-xs opacity-40">© 2025 AVODAH — Gonty Tia Ben Emmanuel · UIST</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center text-xs hover:bg-violet transition-colors">f</a>
+        <a href="#" class="w-8 h-8 rounded-full bg-white/8 flex items-center justify-center text-xs hover:bg-violet transition-colors">W</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
